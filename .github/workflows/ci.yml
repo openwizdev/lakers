@@ -1,0 +1,80 @@
+# CI: the app's test commands (docs/agents/fleet.md, Test commands), the
+# public privacy check, and the required `ci` check over both.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
+  merge_group:
+    types: [checks_requested]
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+
+env:
+  NODE_VERSION: 24.22.1
+
+jobs:
+  test:
+    if: ${{ github.event.pull_request.draft != true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scaffold present?
+        id: scaffold
+        run: |
+          if [ -f package.json ]; then echo "present=yes" >> "$GITHUB_OUTPUT"
+          else echo "No package.json yet: the scaffold ticket adds it. Nothing to test."; echo "present=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.scaffold.outputs.present == 'yes'
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - if: steps.scaffold.outputs.present == 'yes'
+        run: npm ci
+      - if: steps.scaffold.outputs.present == 'yes'
+        run: npm run lint
+      - if: steps.scaffold.outputs.present == 'yes'
+        run: npm run typecheck
+      - if: steps.scaffold.outputs.present == 'yes'
+        run: npm test
+      - if: steps.scaffold.outputs.present == 'yes'
+        run: npm run build
+
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Public tree and pull request text
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: sh ci/privacy.sh
+
+  ci:
+    if: ${{ always() }}
+    needs: [test, privacy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          TEST: ${{ needs.test.result }}
+          PRIVACY: ${{ needs.privacy.result }}
+        run: |
+          echo "test: $TEST, privacy: $PRIVACY"
+          [ "$TEST" = success ] && [ "$PRIVACY" = success ]
