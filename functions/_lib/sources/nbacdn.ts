@@ -12,9 +12,18 @@ function duration(value: unknown): number | null {
   return match ? Number(match[1] ?? 0) * 60 + Number(match[2]) : null;
 }
 
+const nbaTeamCodes = new Map([
+  ["GS", "GSW"], ["NY", "NYK"], ["NO", "NOP"],
+  ["SA", "SAS"], ["UTAH", "UTA"], ["WSH", "WAS"],
+]);
+
+function nbaTeamCode(espnCode: string): string {
+  return nbaTeamCodes.get(espnCode) ?? espnCode;
+}
+
 function teamMatches(raw: ReturnType<typeof fields>, game: GameState) {
-  return fields(raw.homeTeam).teamTricode === game.home.abbreviation
-    && fields(raw.awayTeam).teamTricode === game.away.abbreviation;
+  return fields(raw.homeTeam).teamTricode === nbaTeamCode(game.home.abbreviation)
+    && fields(raw.awayTeam).teamTricode === nbaTeamCode(game.away.abbreviation);
 }
 
 function gameState(raw: ReturnType<typeof fields>, primary: GameState): GameState | null {

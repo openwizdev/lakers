@@ -34,9 +34,14 @@ export function count(value: unknown): number | null {
   return numeric !== null && Number.isSafeInteger(numeric) && numeric >= 0 ? numeric : null;
 }
 
+function scoreCount(value: unknown): number | null {
+  const score = fields(value);
+  return count(value) ?? count(score.value) ?? count(score.displayValue);
+}
+
 export function score(home: unknown, away: unknown): Score | null {
-  const h = count(home);
-  const a = count(away);
+  const h = scoreCount(home);
+  const a = scoreCount(away);
   return h === null || a === null ? null : { home: h, away: a };
 }
 
@@ -111,8 +116,8 @@ function gameState(event: Fields): GameState | null {
   else if (type.state === "pre") gameStatus = "scheduled";
   else return null;
   if (!homeTeam || !awayTeam || !gameId || !startsAt) return null;
-  const homeLines = rows(home?.linescores);
-  const awayLines = rows(away?.linescores);
+  const homeLines: unknown[] = Array.isArray(home?.linescores) ? home.linescores : [];
+  const awayLines: unknown[] = Array.isArray(away?.linescores) ? away.linescores : [];
   const possession = id(fields(competition.situation).possession);
   return {
     id: gameId, startsAt, home: homeTeam, away: awayTeam, status: gameStatus,
@@ -121,7 +126,7 @@ function gameState(event: Fields): GameState | null {
     clock: gameStatus === "scheduled" ? null : clock(status.displayClock) ?? clock(status.clock),
     possession: possession === homeTeam.id ? "home" : possession === awayTeam.id ? "away" : null,
     periodScores: Array.from({ length: Math.max(homeLines.length, awayLines.length) }, (_, i) =>
-      score(homeLines[i]?.value, awayLines[i]?.value)),
+      score(homeLines[i], awayLines[i])),
   };
 }
 
