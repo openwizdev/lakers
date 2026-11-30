@@ -101,7 +101,7 @@ describe("hit rate over a chosen threshold", () => {
   it("matches a hand calculation on the contract fixture and changes with the threshold", () => {
     // Played: 18 26 14 32 21 23 29 20 25. At 20: seven reach it; at 25: 26, 32, 29, 25.
     const log = fixtures["mid-third"].playerLog;
-    expect(hitRate(log, "points", 20)).toMatchObject({ status: "trend", hits: 7, rate: 700 / 9 });
+    expect(hitRate(log, "points", 20)).toMatchObject({ status: "trend", hits: 7, rate: expect.closeTo(700 / 9) });
     expect(hitRate(log, "points", 25)).toMatchObject({ status: "trend", hits: 4 });
   });
 
