@@ -21,7 +21,7 @@ describe("Ask screen", () => {
     openAsk();
     fireEvent.click(await screen.findByRole("button", { name: example }));
     expect(await screen.findByRole("img", { name: title })).toBeTruthy();
-    const table = screen.getByRole("table", { name: "Chart data" });
+    const table = screen.getByRole("table", { name: title });
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows.map((row) => within(row).getAllByRole("cell")[1]?.textContent)).toEqual(values);
     expect(screen.getByText(/Updated Nov 14/)).toBeTruthy();
@@ -46,5 +46,4 @@ describe("Ask screen", () => {
     expect(await screen.findByText("No matching stats are available.")).toBeTruthy();
     expect(screen.queryByRole("img")).toBeNull();
   });
-
 });
