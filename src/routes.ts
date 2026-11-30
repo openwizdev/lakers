@@ -1,6 +1,7 @@
 import { createElement, type ReactNode } from "react";
 import { Season } from "./screens/season/Season";
 import { AskScreen } from "./screens/ask/AskScreen";
+import { InsightsScreen } from "./screens/insights/InsightsScreen";
 
 /** One screen: where it lives, its tab label, and what it renders. */
 export interface ScreenRoute {
@@ -13,4 +14,5 @@ export interface ScreenRoute {
 export const routes: ScreenRoute[] = [
   { path: "/season", label: "Season", element: createElement(Season) },
   { path: "/ask", label: "Ask", element: createElement(AskScreen) },
+  { path: "/insights", label: "Insights", element: createElement(InsightsScreen) },
 ];
