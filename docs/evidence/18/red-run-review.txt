@@ -1,0 +1,8 @@
+     × says when the game detail can't load, in both detail panels 1005ms
+     × keeps loaded detail on a failed refresh and marks it stale 8ms
+     × labels the detail panels with the detail's own time, source and disagreements 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+TestingLibraryElementError: Unable to find an element with the text: Couldn't load the plays: synthetic outage. Retrying.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+TestingLibraryElementError: Unable to find an element with the text: /^Updated .+ · Fixture A · Couldn't refresh: synthetic outage\. Retrying\.$/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+TestingLibraryElementError: Unable to find an element with the text: /^Updated .+ · Detail source$/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+      Tests  3 failed | 19 passed (22)
