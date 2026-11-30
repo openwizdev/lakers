@@ -27,7 +27,7 @@ describe("API contract guards", () => {
   });
 
   it("accepts the lineup, injury change and disagreeing source fixtures", () => {
-    expect(lineupStints.length).toBeGreaterThan(1);
+    expect(lineupStints).toHaveLength(2);
     expect(lineupStints.every(isLineupStint)).toBe(true);
     expect(isInjuriesResponse(injuryChange.before)).toBe(true);
     expect(isInjuriesResponse(injuryChange.after)).toBe(true);
