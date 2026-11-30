@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { GameResponse, LiveResponse } from "../../contract/routes";
-import type { Disagreement } from "../../contract/source";
-import type { Freshness, GameSummary, LiveGame, Play, Score, Side } from "../../contract/types";
+import type { GameSummary, LiveGame, Play, Score, Side } from "../../contract/types";
 import { useGame, useLive } from "../../data/client";
 import { BigNumber, Card, Chip } from "../../design";
 import { formatClock, formatDay, formatTime, isLakers, missing, periodLabel } from "./format";
+import { DetailState, disagreementLines, Updated } from "./freshness";
 import { livePanels, type LivePanel } from "./panels";
 import "./live.css";
 
@@ -17,15 +17,6 @@ const scoreText = (score: Score | null, side: Side) => score ? String(score[side
 const statusChip = (status: GameSummary["status"]) => status === "live"
   ? <Chip tone="bad">LIVE</Chip>
   : <Chip tone={status === "final" ? "gold" : "neutral"}>{status.toUpperCase()}</Chip>;
-
-function Updated({ data, stale }: { data: Freshness; stale: boolean }) {
-  return (
-    <p className="live-fresh">
-      Updated {formatTime(data.updatedAt)} · {data.sources.selected.name}
-      {stale ? " · Couldn't refresh; retrying" : null}
-    </p>
-  );
-}
 
 function ScoreStrip({ game }: { game: LiveGame }) {
   return (
@@ -91,42 +82,20 @@ function PeriodTable({ game }: { game: LiveGame }) {
   );
 }
 
-function fieldValue(d: Disagreement, game: LiveGame, value: number | Side | null): string {
-  if (value === null) return missing;
-  if (d.field === "clock") return formatClock(value as number);
-  if (d.field === "period") return periodLabel(value as number);
-  if (d.field === "finalResult") return `${game[value as Side].abbreviation} win`;
-  return String(value);
-}
-
-function fieldName(d: Disagreement, game: LiveGame): string {
-  switch (d.field) {
-    case "score.home": return `${game.home.abbreviation} score`;
-    case "score.away": return `${game.away.abbreviation} score`;
-    case "period": return "Period";
-    case "clock": return "Clock";
-    case "finalResult": return "Result";
-  }
-}
-
 function SourceNote({ game }: { game: LiveGame }) {
-  const check = game.sources;
-  if (check.kind !== "compared" || check.disagreements.length === 0) return null;
+  const lines = disagreementLines(game.sources, game);
+  if (lines.length === 0) return null;
   return (
     <div className="live-note" role="note">
-      <strong>The sources disagree.</strong> Showing {check.selected.name}.
+      <strong>The sources disagree.</strong> Showing {game.sources.selected.name}.
       <ul>
-        {check.disagreements.map((d) => (
-          <li key={d.field}>
-            {`${fieldName(d, game)}: ${fieldValue(d, game, d.selectedValue)} here, ${fieldValue(d, game, d.otherValue)} from ${check.other.name}`}
-          </li>
-        ))}
+        {lines.map((line) => <li key={line}>{line}</li>)}
       </ul>
     </div>
   );
 }
 
-function Scoreboard({ live, stale }: { live: LiveResponse & { game: LiveGame }; stale: boolean }) {
+function Scoreboard({ live, error }: { live: LiveResponse & { game: LiveGame }; error: Error | null }) {
   const { game } = live;
   return (
     <Card dither>
@@ -141,7 +110,7 @@ function Scoreboard({ live, stale }: { live: LiveResponse & { game: LiveGame }; 
           <TeamScore game={game} side="home" />
         </div>
         <PeriodTable game={game} />
-        <Updated data={live} stale={stale} />
+        <Updated data={live} error={error} />
       </div>
     </Card>
   );
@@ -161,24 +130,33 @@ function PlayRow({ play, game }: { play: Play; game: LiveGame }) {
   );
 }
 
-function PlayFeed({ game, detail }: { game: LiveGame; detail: GameResponse | null }) {
+function PlayList({ game, plays }: { game: LiveGame; plays: readonly Play[] }) {
   const [all, setAll] = useState(false);
-  const plays = detail?.game.id === game.id ? [...detail.plays].reverse() : null;
-  const shown = plays && !all ? plays.slice(0, feedStart) : plays;
+  if (plays.length === 0) return <p className="live-empty">No plays yet.</p>;
+  const newest = [...plays].reverse();
+  const shown = all ? newest : newest.slice(0, feedStart);
   return (
-    <Card title="Plays" meta="Newest first">
-      {plays === null ? <p className="live-empty">Loading plays…</p> : null}
-      {plays?.length === 0 ? <p className="live-empty">No plays yet.</p> : null}
-      {shown && shown.length > 0 ? (
-        <ol className="live-plays" aria-label="Plays">
-          {shown.map((play) => <PlayRow key={play.id} play={play} game={game} />)}
-        </ol>
-      ) : null}
-      {plays && shown && plays.length > shown.length ? (
+    <>
+      <ol className="live-plays" aria-label="Plays">
+        {shown.map((play) => <PlayRow key={play.id} play={play} game={game} />)}
+      </ol>
+      {newest.length > shown.length ? (
         <button type="button" className="live-more" onClick={() => setAll(true)}>
-          Show all {plays.length} plays
+          Show all {newest.length} plays
         </button>
       ) : null}
+    </>
+  );
+}
+
+function PlayFeed({ live, game, detail, error }: {
+  live: LiveResponse; game: LiveGame; detail: GameResponse | null; error: Error | null;
+}) {
+  return (
+    <Card title="Plays" meta="Newest first">
+      <DetailState live={live} game={detail} gameError={error} what="the plays">
+        {(loaded) => <PlayList game={game} plays={loaded.plays} />}
+      </DetailState>
     </Card>
   );
 }
@@ -213,7 +191,7 @@ function GameRecap({ title, game }: { title: string; game: GameSummary | null })
   );
 }
 
-function NoGame({ live, stale }: { live: LiveResponse; stale: boolean }) {
+function NoGame({ live, error }: { live: LiveResponse; error: Error | null }) {
   return (
     <>
       <Card dither>
@@ -224,7 +202,7 @@ function NoGame({ live, stale }: { live: LiveResponse; stale: boolean }) {
         <GameRecap title="Last game" game={live.lastGame} />
         <GameRecap title="Next game" game={live.nextGame} />
       </div>
-      <Updated data={live} stale={stale} />
+      <Updated data={live} error={error} />
     </>
   );
 }
@@ -253,22 +231,21 @@ export function LiveScreen({ panels = livePanels }: LiveScreenProps) {
     );
   }
 
-  const stale = live.error !== null;
   const game = data.game;
   const settled = game === null || detail.data?.game.id === game.id || detail.error !== null;
   return (
     <div className="live" data-testid={settled ? "live-ready" : undefined}>
-      {game === null ? <NoGame live={data} stale={stale} /> : (
+      {game === null ? <NoGame live={data} error={live.error} /> : (
         <>
           <ScoreStrip game={game} />
-          <Scoreboard live={{ ...data, game }} stale={stale} />
+          <Scoreboard live={{ ...data, game }} error={live.error} />
           <SourceNote game={game} />
           <div className="live-cols">
             <div className="live-col">
-              {panels.map(({ id, Panel }) => <Panel key={id} live={data} game={detail.data} />)}
+              {panels.map(({ id, Panel }) => <Panel key={id} live={data} game={detail.data} gameError={detail.error} />)}
             </div>
             <div className="live-col">
-              <PlayFeed key={game.id} game={game} detail={detail.data} />
+              <PlayFeed key={game.id} live={data} game={game} detail={detail.data} error={detail.error} />
             </div>
           </div>
         </>

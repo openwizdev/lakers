@@ -44,7 +44,7 @@ describe("Live screen in fixture mode", () => {
     const quarters = within(screen.getByRole("table", { name: "Score by period" }));
     expect(quarters.getByRole("row", { name: /^LAL 25 29 20 – 74$/ })).toBeTruthy();
     expect(quarters.getByRole("row", { name: /^BCC 24 25 20 – 69$/ })).toBeTruthy();
-    expect(screen.getByText(/^Updated .+ · Fixture A$/)).toBeTruthy();
+    expect(scores.getByText(/^Updated .+ · Fixture A$/)).toBeTruthy();
     const strip = within(screen.getByRole("status", { name: "Score strip" }));
     expect(strip.getByText("Q3 · 5:51")).toBeTruthy();
   });
@@ -84,7 +84,7 @@ describe("Live screen in fixture mode", () => {
 
   it("notes a source disagreement with both values", async () => {
     await renderFixture("disagreement");
-    const note = within(screen.getByRole("note"));
+    const note = within(screen.getByText("The sources disagree.").closest<HTMLElement>("[role=note]")!);
     expect(note.getByText("The sources disagree.")).toBeTruthy();
     expect(note.getByText("LAL score: 74 here, 76 from Fixture B")).toBeTruthy();
     expect(note.getByText("Clock: 5:51 here, 5:57 from Fixture B")).toBeTruthy();

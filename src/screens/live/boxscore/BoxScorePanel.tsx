@@ -1,6 +1,7 @@
 import type { BoxScoreRow, PlayerStats, ShootingLine, Team } from "../../../contract/types";
 import { Card, Chip, Tabs, type ChipTone } from "../../../design";
 import { isLakers, missing } from "../format";
+import { DetailState } from "../freshness";
 import type { LivePanelProps } from "../panels";
 import { gameScore } from "./gameScore";
 import "./boxscore.css";
@@ -62,31 +63,30 @@ function TeamTable({ team, rows }: { team: Team; rows: BoxScoreRow[] }) {
 }
 
 /** The slide-up box score: a Lakers or opponent toggle and a row per player with a game-score chip. */
-export function BoxScorePanel({ live, game }: LivePanelProps) {
+export function BoxScorePanel({ live, game, gameError }: LivePanelProps) {
   const current = live.game;
   if (!current) return null;
-  const box = game?.game.id === current.id ? game.boxScore : null;
   const sides = (["home", "away"] as const)
     .map((side) => ({ side, team: current[side] }))
     .sort((a, b) => Number(isLakers(b.team)) - Number(isLakers(a.team)));
   return (
     <div className="box">
       <Card title="Box score" layer="raised">
-        {box ? (
-          <>
-            <Tabs
-              label="Team"
-              tabs={sides.map(({ side, team }) => ({
-                id: side,
-                label: team.abbreviation,
-                panel: <TeamTable team={team} rows={box[side]} />,
-              }))}
-            />
-            <p className="box-key">GmSc: a simple game score from the counting stats. {missing} means not reported.</p>
-          </>
-        ) : (
-          <p className="live-empty">{game ? "No box score yet." : "Loading the box score…"}</p>
-        )}
+        <DetailState live={live} game={game} gameError={gameError} what="the box score">
+          {({ boxScore: box }) => box ? (
+            <>
+              <Tabs
+                label="Team"
+                tabs={sides.map(({ side, team }) => ({
+                  id: side,
+                  label: team.abbreviation,
+                  panel: <TeamTable team={team} rows={box[side]} />,
+                }))}
+              />
+              <p className="box-key">GmSc: a simple game score from the counting stats. {missing} means not reported.</p>
+            </>
+          ) : <p className="live-empty">No box score yet.</p>}
+        </DetailState>
       </Card>
     </div>
   );

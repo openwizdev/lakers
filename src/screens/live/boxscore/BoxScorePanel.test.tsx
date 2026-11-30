@@ -25,7 +25,7 @@ describe("gameScore", () => {
 
 describe("BoxScorePanel", () => {
   it("shows the Lakers first and switches teams with the toggle", () => {
-    render(<BoxScorePanel live={mid.live} game={mid.game} />);
+    render(<BoxScorePanel live={mid.live} game={mid.game} gameError={null} />);
     expect(screen.getByRole("tab", { name: "LAL", selected: true })).toBeTruthy();
     expect(rows()).toHaveLength(6);
     const first = within(rows()[0]!);
@@ -38,7 +38,7 @@ describe("BoxScorePanel", () => {
   });
 
   it("keeps long names whole for reading and shows missing stats as a dash", () => {
-    render(<BoxScorePanel live={mid.live} game={mid.game} />);
+    render(<BoxScorePanel live={mid.live} game={mid.game} gameError={null} />);
     const long = rows().find((row) => row.textContent?.includes("Montgomery-Wellington"))!;
     expect(within(long).getByTitle("Jordan Montgomery-Wellington")).toBeTruthy();
     expect(within(long).getAllByText("—").length).toBeGreaterThanOrEqual(11);
@@ -47,12 +47,12 @@ describe("BoxScorePanel", () => {
 
   it("says when there is no box score yet", () => {
     const sparse = fixtures.sparse;
-    render(<BoxScorePanel live={sparse.live} game={sparse.game} />);
+    render(<BoxScorePanel live={sparse.live} game={sparse.game} gameError={null} />);
     expect(screen.getByText("No box score yet.")).toBeTruthy();
   });
 
   it("renders nothing with no game on", () => {
-    const { container } = render(<BoxScorePanel live={fixtures["no-game"].live} game={null} />);
+    const { container } = render(<BoxScorePanel live={fixtures["no-game"].live} game={null} gameError={null} />);
     expect(container.textContent).toBe("");
   });
 });
