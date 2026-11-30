@@ -21,9 +21,9 @@ describe("Insights screen", () => {
   it("labels the screen and every card not advice", async () => {
     const root = await open("mid-third");
     await screen.findByText(/reached 20 points in 7 of the last 9 games/);
-    // The screen's own card, the threshold picker, four player cards and two team cards.
+    // The screen's own card (with the threshold picker), four player cards and two team cards.
     const all = cards(root);
-    expect(all).toHaveLength(8);
+    expect(all).toHaveLength(7);
     for (const card of all) expect(within(card).getByText("Not advice")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: "Insights" })).toBeTruthy();
   });
@@ -42,7 +42,7 @@ describe("Insights screen", () => {
     await screen.findByText(/reached 20 points in 7 of the last 9 games/);
     fireEvent.click(screen.getByRole("radio", { name: "25" }));
     expect(await screen.findByText(/reached 25 points in 4 of the last 9 games/)).toBeTruthy();
-    expect(screen.getByRole("radio", { name: "25" }).getAttribute("aria-checked")).toBe("true");
+    expect((screen.getByRole("radio", { name: "25" }) as HTMLInputElement).checked).toBe(true);
   });
 
   it("shows the not-enough-games state for a sparse season", async () => {

@@ -98,7 +98,8 @@ function playedGames(log: PlayerGameLog, stat: PlayerStat): InsightGame[] {
 const average = (games: readonly InsightGame[]) => games.reduce((sum, g) => sum + g.value, 0) / games.length;
 const one = (value: number) => (Math.round(value * 10) / 10).toFixed(1);
 
-function ordinal(n: number): string {
+/** 1st, 2nd, 3rd, 4th, 11th, 22nd. */
+export function ordinal(n: number): string {
   const teen = n % 100 >= 11 && n % 100 <= 13;
   const suffix = teen ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
   return `${n}${suffix}`;
