@@ -33,6 +33,29 @@ describe("App", () => {
     expect(screen.queryByText("season war room")).toBeNull();
   });
 
+  it("renders inside the shell, whose tab bar lists the registry", () => {
+    window.history.replaceState(null, "", "/season");
+    const registry: ScreenRoute[] = [
+      { path: "/", label: "Live", element: <p>live</p> },
+      { path: "/season", label: "Season", element: <p>season war room</p> },
+    ];
+
+    render(<App routes={registry} />);
+
+    const nav = screen.getByRole("navigation", { name: "Screens" });
+    expect(nav.textContent).toBe("LiveSeason");
+    expect(screen.getByText("season war room")).toBeTruthy();
+  });
+
+  it("serves the design fixture page at /design, outside the tab bar", () => {
+    window.history.replaceState(null, "", "/design");
+
+    render(<App routes={[]} />);
+
+    expect(screen.getByRole("heading", { name: "Design kit" })).toBeTruthy();
+    expect(screen.getAllByRole("figure")).toHaveLength(3);
+  });
+
   it("starts with an empty registry", () => {
     expect(routes).toEqual([]);
   });

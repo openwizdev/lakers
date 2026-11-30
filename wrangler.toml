@@ -1,0 +1,6 @@
+# Cloudflare Pages config for the Lakers app. No account id, token or secret
+# lives here: the Pages project is connected in the dashboard (docs/deploy.md).
+name = "lakers"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
