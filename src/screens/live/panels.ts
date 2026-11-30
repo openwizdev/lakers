@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import type { GameResponse, LiveResponse } from "../../contract/routes";
+import { AlertsPanel } from "./alerts/AlertsPanel";
+import { WinProbabilityPanel } from "./winprob/WinProbabilityPanel";
 import { BoxScorePanel } from "./boxscore/BoxScorePanel";
 
 /** What every panel under the score is given. */
@@ -27,5 +29,7 @@ export interface LivePanel {
  * one line here (win probability, alerts, box score).
  */
 export const livePanels: LivePanel[] = [
+  { id: "winprob", Panel: WinProbabilityPanel },
+  { id: "alerts", Panel: AlertsPanel },
   { id: "boxscore", Panel: BoxScorePanel },
 ];

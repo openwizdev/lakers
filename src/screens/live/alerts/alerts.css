@@ -1,0 +1,29 @@
+.live-alert-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.live-alert-toggle input {
+  accent-color: var(--gold);
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+
+.live-alert-toggle + p:empty {
+  display: none;
+}
+
+.live-alert-row > .chip {
+  justify-self: end;
+}
+
+.live-alert-injuries {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.live-alert-injuries .live-fresh {
+  margin-top: 0.125rem;
+}
