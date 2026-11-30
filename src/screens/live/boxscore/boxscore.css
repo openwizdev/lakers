@@ -1,5 +1,11 @@
 /* The box score panel: slides up under the score. */
 
+.box,
+.box .tabs,
+.box .tabs-panel {
+  min-width: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .box {
     animation: box-rise 0.32s ease-out both;
@@ -29,7 +35,7 @@
 
 .box-table th,
 .box-table td {
-  padding: var(--s2) var(--s2);
+  padding: var(--s2) 6px;
   text-align: right;
   white-space: nowrap;
 }
@@ -83,6 +89,6 @@
 
 @media (min-width: 900px) {
   .box-table .box-player {
-    max-width: 220px;
+    max-width: 184px;
   }
 }

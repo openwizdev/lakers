@@ -29,7 +29,7 @@ describe("Live screen in fixture mode", () => {
     const scores = within(board());
     expect(scores.getByLabelText("Los Angeles Lakers score").textContent).toBe("74");
     expect(scores.getByLabelText("Bay City Comets score").textContent).toBe("69");
-    expect(scores.getByText("Q3")).toBeTruthy();
+    expect(scores.getByLabelText("Period").textContent).toBe("Q3");
     expect(scores.getByText("5:51")).toBeTruthy();
     expect(scores.getByText("LIVE")).toBeTruthy();
     const quarters = within(screen.getByRole("table", { name: "Score by period" }));
