@@ -1,0 +1,18 @@
+   × shows the probability chart and named swings for close-finish
+   × shows the probability chart and named swings for blowout
+   × shows each fixture alert once and asks permission only when enabled
+   × notifies only once for a new observed injury transition after opting in
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   × makes a ten-point lead with one minute left at least 95% likely to hold
+   × uses the strength prior on a neutral floor at tip-off
+   × ranks the close finish by size, with the go-ahead three first
+   × calls an 8–0 home run once and skips a 7–0 run
+   × calls an 8–0 away run once and skips a 7–0 run
+   × calls clutch time on entry and skips an early or six-point margin
+   × recognizes three straight makes or ten quarter points with a miss between makes
+   × reports a changed injury status once and ignores an unchanged report
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  8 failed | 1 passed (9)
