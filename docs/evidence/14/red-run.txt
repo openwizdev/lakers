@@ -1,0 +1,281 @@
+ RUN  v5.1.2 .
+ ❯ src/model/lineups/lineups.test.ts (8 tests | 8 failed) 34ms
+   ❯ stints (3)
+     × rebuilds the lineups fixture's stints, which sum to the game's 48 minutes 13ms
+     × adds five minutes for each overtime period 5ms
+     × starts a new stint at each of the side's substitutions, and ignores the other side's 6ms
+   ❯ lineups (3)
+     × plus-minus and minutes match a hand count on a short game 2ms
+     × rates per 100 possessions: L2 had one each way and won by one, so +100 2ms
+     × flags lineups under five minutes together as small samples 1ms
+   ❯ closers (2)
+     × ranks lineups with enough minutes by net rating, then small samples, flagged, with a one-line reason 1ms
+     × ranks a lineup with no possession count behind rated ones 1ms
+ ❯ src/charts/charts.test.tsx (17 tests | 1 failed) 307ms
+   ❯ review fixes (5)
+     × #41: at 390 px a negative bar's value label stays in the plot, clear of its category label 23ms
+ ❯ src/screens/lineups/lineups.test.tsx (5 tests | 5 failed) 1103ms
+   ❯ Lineup lab (5)
+     × is registered as the Lineups tab 12ms
+     × renders the lineups fixture in fixture mode with both sorts 1026ms
+     × orders by minutes or net rating, and the pick explains itself in one line 54ms
+     × puts the small-sample chip on lineups under five minutes, and only there 4ms
+     × says so when the game has no lineup data 4ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/charts/charts.test.tsx > review fixes > #41: at 390 px a negative bar's value label stays in the plot, clear of its category label
+AssertionError: expected 152.16666666666666 to be less than or equal to 146
+ ❯ src/charts/charts.test.tsx:142:25
+    140|     const valueBottom = Number(value.getAttribute("y")) + 4;
+    141|     const categoryTop = Number(category.getAttribute("y")) - 12;
+    142|     expect(valueBottom).toBeLessThanOrEqual(categoryTop - 4);
+       |                         ^
+    143|     const backing = value.previousElementSibling;
+    144|     expect(backing?.tagName.toLowerCase()).toBe("rect");
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > stints > rebuilds the lineups fixture's stints, which sum to the game's 48 minutes
+AssertionError: expected +0 to be 2880 // Object.is equality
+- Expected
++ Received
+- 2880
++ 0
+ ❯ src/model/lineups/lineups.test.ts:32:75
+     30|   it("rebuilds the lineups fixture's stints, which sum to the game's 4…
+     31|     const stints = gameStints(fixtures.lineups.game, "home");
+     32|     expect(stints.reduce((total, s) => total + s.endsAt - s.startsAt, …
+       |                                                                           ^
+     33|     expect(stints.map(({ possessionsFor: _f, possessionsAgainst: _a, .…
+     34|       lineupStints.map(({ possessionsFor: _f, possessionsAgainst: _a, …
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > stints > adds five minutes for each overtime period
+AssertionError: expected [] to have a length of 1 but got +0
+- Expected
++ Received
+- 1
++ 0
+ ❯ src/model/lineups/lineups.test.ts:41:20
+     39|     const game = fixtures["close-finish"].game;
+     40|     const stints = gameStints({ ...game, game: { ...game.game, period:…
+     41|     expect(stints).toHaveLength(1);
+       |                    ^
+     42|     expect(stints[0]!.endsAt).toBe(53 * 60);
+     43|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > stints > starts a new stint at each of the side's substitutions, and ignores the other side's
+AssertionError: expected [] to deeply equal [ [ +0, 220, 'p1 p2 p3 p4 p5' ], …(2) ]
+- Expected
++ Received
+- [
+-   [
+-     0,
+-     220,
+-     "p1 p2 p3 p4 p5",
+-   ],
+-   [
+-     220,
+-     520,
+-     "p1 p2 p3 p4 p6",
+-   ],
+-   [
+-     520,
+-     720,
+-     "p1 p2 p3 p4 p5",
+-   ],
+- ]
++ []
+ ❯ src/model/lineups/lineups.test.ts:47:78
+     45|   it("starts a new stint at each of the side's substitutions, and igno…
+     46|     const stints = buildStints({ side: "home", starters, plays: handGa…
+     47|     expect(stints.map((s) => [s.startsAt, s.endsAt, s.playerIds.join("…
+       |                                                                              ^
+     48|       [0, 220, "p1 p2 p3 p4 p5"],
+     49|       [220, 520, "p1 p2 p3 p4 p6"],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > lineups > plus-minus and minutes match a hand count on a short game
+AssertionError: expected [] to deeply equal [ …(2) ]
+- Expected
++ Received
+- [
+-   [
+-     "p1 p2 p3 p4 p5",
+-     420,
+-     2,
+-     5,
+-     -3,
+-   ],
+-   [
+-     "p1 p2 p3 p4 p6",
+-     300,
+-     3,
+-     2,
+-     1,
+-   ],
+- ]
++ []
+ ❯ src/model/lineups/lineups.test.ts:58:111
+     56|   it("plus-minus and minutes match a hand count on a short game", () =…
+     57|     const lineups = summarize(buildStints({ side: "home", starters, pl…
+     58|     expect(lineups.map((l) => [l.playerIds.join(" "), l.seconds, l.poi…
+       |                                                                                                               ^
+     59|       ["p1 p2 p3 p4 p5", 420, 2, 5, -3],
+     60|       ["p1 p2 p3 p4 p6", 300, 3, 2, 1],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > lineups > rates per 100 possessions: L2 had one each way and won by one, so +100
+TypeError: Cannot read properties of undefined (reading 'possessions')
+ ❯ src/model/lineups/lineups.test.ts:67:16
+     65|     const lineups = summarize(buildStints({ side: "home", starters, pl…
+     66|     const l2 = lineups.find((l) => l.playerIds.includes("p6"))!;
+     67|     expect([l2.possessions, l2.offensiveRating, l2.defensiveRating, l2…
+       |                ^
+     68|   });
+     69|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > lineups > flags lineups under five minutes together as small samples
+TypeError: Cannot read properties of undefined (reading 'smallSample')
+ ❯ src/model/lineups/lineups.test.ts:72:19
+     70|   it("flags lineups under five minutes together as small samples", () …
+     71|     const [long, short] = summarize([stint(["a"], 300, 4, 2, 5), stint…
+     72|     expect([long!.smallSample, short!.smallSample]).toEqual([false, tr…
+       |                   ^
+     73|   });
+     74| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > closers > ranks lineups with enough minutes by net rating, then small samples, flagged, with a one-line reason
+AssertionError: expected [] to deeply equal [ [ 'a1', false ], …(2) ]
+- Expected
++ Received
+- [
+-   [
+-     "a1",
+-     false,
+-   ],
+-   [
+-     "b1",
+-     false,
+-   ],
+-   [
+-     "c1",
+-     true,
+-   ],
+- ]
++ []
+ ❯ src/model/lineups/lineups.test.ts:89:78
+     87|       stint(["a"], 600, 20, 10, 10), // net +100
+     88|     ]));
+     89|     expect(ranked.map((c) => [c.lineup.playerIds[0], c.lineup.smallSam…
+       |                                                                              ^
+     90|       ["a1", false], ["b1", false], ["c1", true],
+     91|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+ FAIL  src/model/lineups/lineups.test.ts > closers > ranks a lineup with no possession count behind rated ones
+AssertionError: expected [] to deeply equal [ 'a1', 'n1' ]
+- Expected
++ Received
+- [
+-   "a1",
+-   "n1",
+- ]
++ []
+ ❯ src/model/lineups/lineups.test.ts:99:54
+     97|   it("ranks a lineup with no possession count behind rated ones", () =…
+     98|     const ranked = closers(summarize([stint(["n"], 900, 30, 0, null), …
+     99|     expect(ranked.map((c) => c.lineup.playerIds[0])).toEqual(["a1", "n…
+       |                                                      ^
+    100|   });
+    101| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > is registered as the Lineups tab
+AssertionError: expected undefined to be 'Lineups' // Object.is equality
+- Expected:
+"Lineups"
++ Received:
+undefined
+ ❯ src/screens/lineups/lineups.test.tsx:35:62
+     33| describe("Lineup lab", () => {
+     34|   it("is registered as the Lineups tab", () => {
+     35|     expect(routes.find((r) => r.path === "/lineups")?.label).toBe("Lin…
+       |                                                              ^
+     36|   });
+     37|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > renders the lineups fixture in fixture mode with both sorts
+TestingLibraryElementError: Unable to find role="heading" and name "Who should close"
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/lineups/lineups.test.tsx:41:18
+     39|     window.history.replaceState(null, "", "/lineups?fixture=lineups");
+     40|     render(<LineupsScreen />);
+     41|     await screen.findByRole("heading", { name: "Who should close" });
+       |                  ^
+     42|     for (const sort of ["By minutes", "By net rating"] as const) {
+     43|       const [first, second] = rows(sort);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > orders by minutes or net rating, and the pick explains itself in one line
+TestingLibraryElementError: Unable to find an accessible element with the role "tab" and name "By minutes"
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ rows src/screens/lineups/lineups.test.tsx:15:26
+     13| /** Each lineup row's text, in order, for the selected sort. */
+     14| function rows(sort: "By minutes" | "By net rating") {
+     15|   fireEvent.click(screen.getByRole("tab", { name: sort }));
+       |                          ^
+     16|   const list = within(screen.getByRole("tabpanel")).getByRole("list", …
+     17|   return within(list).getAllByRole("listitem").map((li) => li.textCont…
+ ❯ src/screens/lineups/lineups.test.tsx:53:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > puts the small-sample chip on lineups under five minutes, and only there
+TestingLibraryElementError: Unable to find an accessible element with the role "tab" and name "By minutes"
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ rows src/screens/lineups/lineups.test.tsx:15:26
+     13| /** Each lineup row's text, in order, for the selected sort. */
+     14| function rows(sort: "By minutes" | "By net rating") {
+     15|   fireEvent.click(screen.getByRole("tab", { name: sort }));
+       |                          ^
+     16|   const list = within(screen.getByRole("tabpanel")).getByRole("list", …
+     17|   return within(list).getAllByRole("listitem").map((li) => li.textCont…
+ ❯ src/screens/lineups/lineups.test.tsx:62:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > says so when the game has no lineup data
+TestingLibraryElementError: Unable to find an element with the text: /no lineup data/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/screens/lineups/lineups.test.tsx:68:19
+     66|   it("says so when the game has no lineup data", () => {
+     67|     render(<LineupsView game={{ ...base, boxScore: null }} />);
+     68|     expect(screen.getByText(/no lineup data/i)).toBeTruthy();
+       |                   ^
+     69|   });
+     70| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+ Test Files  3 failed (3)
+      Tests  14 failed | 16 passed (30)
+   Start at  09:40:34
+   Duration  2.41s (environment 51%, tests 30%, import 11%, transform 7%, worker 1%)
