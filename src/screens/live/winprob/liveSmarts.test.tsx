@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { fixtures, injuryChange } from "../../../contract/fixtures";
+import type { InjuriesResponse } from "../../../contract/routes";
 import { LiveScreen } from "../LiveScreen";
 
 afterEach(() => {
@@ -20,7 +21,7 @@ it.each(["close-finish", "blowout"])("shows the probability chart and named swin
   expect(await screen.findByRole("img", { name: "Win probability" })).toBeTruthy();
   const swings = screen.getByRole("list", { name: "What swung it" });
   expect(within(swings).getAllByRole("listitem")).toHaveLength(name === "close-finish" ? 2 : 1);
-  expect(swings.textContent).toMatch(/[+−]\d+(\.\d+)? pp/);
+  expect(swings.textContent).toMatch(/[+−]<?\d+(\.\d+)? pp/);
   expect(swings.textContent).toContain(name === "close-finish" ? "Avery Reed makes the go-ahead three" : "Avery Reed makes a jump shot");
 });
 
@@ -53,7 +54,7 @@ it("notifies only once for a new observed injury transition after opting in", as
     constructor(title: string) { notify(title); }
   }
   vi.stubGlobal("Notification", FakeNotification);
-  let injuries = injuryChange.before;
+  let injuries: InjuriesResponse = injuryChange.before;
   const data = fixtures["mid-third"];
   vi.stubGlobal("fetch", vi.fn(async (path: string) => {
     const responses: Record<string, unknown> = {

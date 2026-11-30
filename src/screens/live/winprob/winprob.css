@@ -1,0 +1,40 @@
+.live-prob-numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.live-prob-numbers .bn:first-child .bn-value,
+.live-prob-row [data-favors="lakers"] {
+  color: var(--purple-text);
+}
+
+.live-prob-numbers .bn:last-child {
+  text-align: right;
+}
+
+.live-prob-row [data-favors="opponent"] {
+  color: var(--gold);
+}
+
+.live-prob-row strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.live-prob-swings {
+  margin-block: 0.75rem 0.25rem;
+  font-size: 1rem;
+}
+
+.live-prob-area {
+  opacity: 0.75;
+}
+
+.live-prob-chart .chart-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
