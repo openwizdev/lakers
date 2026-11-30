@@ -26,3 +26,23 @@ it("matches different game and player IDs, and maps live and final readings", as
     expect(result).toEqual({ kind: "not-available" });
   }
 });
+
+it("uses the last known game identity to read a fresh NBA score when ESPN fails", async () => {
+  let espnDown = false;
+  const espn = createEspnSource(async (input) => {
+    if (espnDown) throw new Error("Synthetic ESPN outage");
+    return Response.json(String(input).includes("/schedule") ? espnResponses.schedule
+      : String(input).includes("/summary") ? espnResponses.summary : espnResponses.scoreboard);
+  });
+  const stored = new Map<string, Response>();
+  const cache = {
+    async match(key: string) { return stored.get(key)?.clone(); },
+    async put(key: string, response: Response) { stored.set(key, response.clone()); },
+  };
+  const nba = createNbaSource(espn, async (input) => Response.json(String(input).includes("/boxscore/")
+    ? nbaResponses.boxscore : nbaResponses.scoreboard), { cache, origin: "https://example.com" });
+  expect(await nba.scoreboard("2026-11-13")).toMatchObject({ kind: "available" });
+  espnDown = true;
+  expect(await nba.scoreboard("2026-11-13")).toMatchObject({ data: { game: { id: "101", score: { home: 72 } } } });
+  expect(await nba.game("101")).toMatchObject({ data: { game: { id: "101", status: "final" } } });
+});

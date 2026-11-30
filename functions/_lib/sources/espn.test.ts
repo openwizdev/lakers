@@ -36,3 +36,20 @@ describe("ESPN source", () => {
     } } });
   });
 });
+
+it("gets last and next games from the schedule on an off day", async () => {
+  const game = espnResponses.schedule.events[0];
+  expect(game).toBeDefined();
+  if (!game) throw new Error("Missing synthetic game");
+  const at = (id: string, date: string, state: string) => ({
+    ...game, id, date, competitions: game.competitions.map((item) => ({ ...item, date,
+      status: { type: { state } },
+    })),
+  });
+  const source = createEspnSource(async (input) => Response.json(String(input).includes("/schedule")
+    ? { events: [at("2", "2026-11-16T03:00:00Z", "pre"), at("1", "2026-11-14T03:00:00Z", "post")] }
+    : { events: [] }));
+  expect(await source.scoreboard("2026-11-14")).toMatchObject({ data: {
+    game: null, lastGame: { id: "1" }, nextGame: { id: "2" },
+  } });
+});
