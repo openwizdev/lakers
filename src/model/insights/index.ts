@@ -59,7 +59,12 @@ export interface ShortInsight extends InsightBase {
   needed: number;
 }
 
-export type Insight = AverageTrend | HitRateTrend | TeamTrendInsight | ShortInsight;
+/** The source has no numbers for this trend at all, such as a season with no monthly trends: not a short sample. */
+export interface UnavailableInsight extends InsightBase {
+  status: "unavailable";
+}
+
+export type Insight = AverageTrend | HitRateTrend | TeamTrendInsight | ShortInsight | UnavailableInsight;
 
 export const recentWindow = 5;
 export const minSeasonGames = 8;
@@ -173,6 +178,7 @@ function teamTrend(season: SeasonSnapshot, kind: TeamTrendInsight["kind"]): Insi
   const pace = kind === "team-pace";
   const games = months(season, pace ? (t) => t.pace : (t) => t.defensiveRank);
   const base = { kind, subject: season.team.name, title: `${season.team.abbreviation} ${pace ? "pace" : "defense"}`, games };
+  if (games.length === 0) return { ...base, status: "unavailable", sentence: "Monthly team trends are not available yet." };
   if (games.length < minMonths) return short(base, minMonths, "months");
   const [before, last] = games.slice(-2) as [InsightGame, InsightGame];
   const change = pace ? last.value - before.value : before.value - last.value;

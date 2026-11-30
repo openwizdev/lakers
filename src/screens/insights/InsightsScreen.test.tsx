@@ -51,7 +51,7 @@ describe("Insights screen", () => {
     const { container: root } = render(<InsightsScreen />);
     expect(await screen.findByText("Team trends are not available yet")).toBeTruthy();
     expect(screen.queryByText("Not enough games yet")).toBeNull();
-    expect(screen.queryByText(/pace/i)).toBeNull();
+    expect(screen.queryByRole("heading", { name: /pace|defense/i })).toBeNull();
     expect(screen.getByText(/No players on the roster yet/)).toBeTruthy();
     for (const card of cards(root)) expect(within(card).getByText("Not advice")).toBeTruthy();
   });

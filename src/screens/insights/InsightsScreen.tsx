@@ -42,7 +42,7 @@ interface Headline {
 }
 
 function headline(insight: Insight): Headline | null {
-  if (insight.status === "short") return null;
+  if (insight.status !== "trend") return null;
   switch (insight.kind) {
     case "recent-form":
     case "usage":
@@ -91,6 +91,14 @@ function headline(insight: Insight): Headline | null {
 
 function InsightCard({ insight }: { insight: Insight }) {
   const head = headline(insight);
+  if (insight.status === "unavailable") {
+    return (
+      <Card title={insight.title} meta={<NotAdvice />}>
+        <p className="insight-short">Not available yet</p>
+        <p className="insight-sentence">{insight.sentence}</p>
+      </Card>
+    );
+  }
   if (!head) {
     const unit = insight.kind === "team-pace" || insight.kind === "team-defense" ? "months" : "games";
     return (
@@ -121,6 +129,22 @@ export function InsightCards({ insights }: { insights: readonly Insight[] }) {
       {insights.map((insight) => <InsightCard key={insight.kind} insight={insight} />)}
     </div>
   );
+}
+
+/**
+ * The team's cards. With no monthly numbers at all (the live season API has none yet), one card
+ * says so, instead of two cards that read as a short sample.
+ */
+function TeamCards({ insights }: { insights: readonly Insight[] }) {
+  if (insights.every((insight) => insight.status === "unavailable")) {
+    return (
+      <Card title="Team trends" meta={<NotAdvice />}>
+        <p className="insight-short">Team trends are not available yet</p>
+        <p className="insight-sentence">Pace and defense by month will show here once the season data has them.</p>
+      </Card>
+    );
+  }
+  return <InsightCards insights={insights} />;
 }
 
 function PlayerCards({ id, threshold }: { id: string; threshold: number }) {
@@ -180,7 +204,7 @@ export function InsightsScreen() {
               <p className="insight-sentence">No players on the roster yet.</p>
             </Card>
           )}
-          <InsightCards insights={teamInsights(season.data)} />
+          <TeamCards insights={teamInsights(season.data)} />
         </>
       ) : (
         <p className="insights-note">{season.error ? `Could not load the season: ${season.error.message}` : "Loading insights…"}</p>
