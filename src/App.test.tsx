@@ -56,7 +56,8 @@ describe("App", () => {
     expect(screen.getAllByRole("figure")).toHaveLength(3);
   });
 
-  it("starts with an empty registry", () => {
-    expect(routes).toEqual([]);
+  it("registers each production route path only once", () => {
+    const paths = routes.map(({ path }) => path);
+    expect(new Set(paths).size).toBe(paths.length);
   });
 });
