@@ -1,0 +1,151 @@
+.ask-screen {
+  display: grid;
+  gap: var(--s4);
+  overflow-wrap: anywhere;
+}
+
+.ask-screen h1 {
+  font-size: clamp(var(--fs-xl), 4vw, 40px);
+}
+
+.ask-screen label {
+  display: block;
+  margin-bottom: var(--s2);
+  font-weight: 700;
+}
+
+.ask-screen button,
+.ask-screen input {
+  min-height: 44px;
+  font: inherit;
+  border: 1px solid var(--border);
+}
+
+.ask-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2);
+}
+
+.ask-field input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text);
+  font-size: max(16px, 1rem);
+}
+
+.ask-field button {
+  padding-inline: var(--s4);
+  background: var(--gold);
+  color: var(--bg);
+  border-radius: var(--r-md);
+  font-weight: 800;
+}
+
+.ask-screen button:enabled {
+  cursor: pointer;
+}
+
+.ask-field button:disabled {
+  opacity: 0.6;
+}
+
+.ask-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.ask-examples button {
+  max-width: 100%;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--purple-text);
+  font-size: var(--fs-sm);
+}
+
+.ask-examples button:hover {
+  background: var(--purple);
+  color: var(--text);
+}
+
+.ask-answer p {
+  margin: 0;
+}
+
+.ask-answer > p + p {
+  margin-block-start: var(--s2);
+}
+
+.ask-result {
+  display: grid;
+  gap: var(--s3);
+  align-items: start;
+}
+
+.ask-result .chart-title,
+.ask-result .chart caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ask-result .chart table {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin: var(--s2) 0 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-result .chart th,
+.ask-result .chart td {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+}
+
+.ask-result .chart th {
+  color: var(--purple-text);
+}
+
+.ask-result .chart :is(th, td):last-child {
+  text-align: end;
+}
+
+.ask-answer .ask-source {
+  margin-top: var(--s3);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+@media (min-width: 900px) {
+  .ask-result {
+    grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr);
+    gap: var(--s5);
+  }
+
+  .ask-result .chart {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr);
+    gap: var(--s5);
+    align-items: start;
+  }
+
+  .ask-result .chart table {
+    margin: 0;
+  }
+}

@@ -1,0 +1,1610 @@
+
+> lakers@0.0.0 test
+> vitest run src/model/ask/ask.test.ts src/screens/ask/AskScreen.test.tsx
+
+
+ RUN  v5.1.2 <checkout>
+
+ ❯ src/model/ask/ask.test.ts (38 tests | 38 failed) 62ms
+   ❯ Ask questions (38)
+     × parses Reed points last 5 games 16ms
+     × parses Avery Reed PTS last 1 game 2ms
+     × parses  REED   points this season?  2ms
+     × parses RÉÉD rebounds this season 1ms
+     × parses Reed assists this season 2ms
+     × parses show me Reed's minutes 1ms
+     × parses Reed plus-minus by month 1ms
+     × parses Reed +/- last 4 games 1ms
+     × parses Reed 3PT% home 1ms
+     × parses Reed 3 point percentage away this season 1ms
+     × parses how has Reed shot from three in the last ten games? 1ms
+     × parses Reed rebounds last two away games 1ms
+     × parses Reed AST at home by month 1ms
+     × parses Reed MIN on the road 1ms
+     × parses Reed REB last 12 games at home 1ms
+     × parses Rowan Bell minutes this season 1ms
+     × parses Montgomery-Wellington points 1ms
+     × parses Lakers points last 3 games 1ms
+     × parses LA Lakers plus minus away 1ms
+     × parses Los Angeles Lakers points by month 1ms
+     × parses LAL points home last 4 games 1ms
+     × parses Lakers 3PT% by month 1ms
+     × refuses "" with usable examples 1ms
+     × refuses "Who should close?" with usable examples 0ms
+     × refuses "trade Reed points" with usable examples 0ms
+     × refuses "Reed points in 2020" with usable examples 1ms
+     × refuses "Reed points last 0 games" with usable examples 0ms
+     × refuses "Reed points last 3 game" with usable examples 0ms
+     × refuses "Reed points last 1.5 games" with usable examples 0ms
+     × refuses "Reed points this season by month last 2 games" with usable examples 0ms
+     × refuses "Reed points home away" with usable examples 1ms
+     × refuses "Reed points last 1 games vs Boston" with usable examples 1ms
+     × refuses "Lakers rebounds this season" with usable examples 1ms
+     × refuses "Lakers 3PT% by month home" with usable examples 4ms
+     × refuses "Lakers 3PT% last 10 games" with usable examples 1ms
+     × refuses "Lakers 3PT% and points by month" with usable examples 1ms
+     × refuses "Do we bet on the Lakers?" with usable examples 0ms
+     × prefers an exact full name and refuses an ambiguous surname 9ms
+ ❯ src/screens/ask/AskScreen.test.tsx (5 tests | 5 failed) 5074ms
+   ❯ Ask screen (5)
+     × answers Reed points last 5 games from the fixture 1035ms
+     × answers Reed assists this season from the fixture 1010ms
+     × answers Lakers 3PT% by month from the fixture 1013ms
+     × submits through the question form and preserves focus on refusal 1009ms
+     × shows an empty answer for a supported question with sparse data 1005ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 43 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed points last 5 games
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · Last 5 games",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Avery Reed PTS last 1 game
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · Last 1 game",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses  REED   points this season? 
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · This season",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses RÉÉD rebounds this season
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Rebounds",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Rebounds",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Rebounds",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Rebounds · This season",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed assists this season
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Assists",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Assists",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Assists",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Assists · This season",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses show me Reed's minutes
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Minutes",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Minutes",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Minutes",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Minutes · This season",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed plus-minus by month
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Month",
+-       },
+-       "y": {
+-         "label": "Plus-minus",
+-       },
+-     },
+-     "kind": "bar",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Plus-minus",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Month",
+-         "Plus-minus",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Plus-minus · By month",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed +/- last 4 games
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Plus-minus",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Plus-minus",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Plus-minus",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Plus-minus · Last 4 games",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed 3PT% home
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-     "side": "home",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "3PT%",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "3PT%",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "3PT%",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · 3PT% · This season · Home",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed 3 point percentage away this season
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-     "side": "away",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "3PT%",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "3PT%",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "3PT%",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · 3PT% · This season · Away",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses how has Reed shot from three in the last ten games?
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "3PT%",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "3PT%",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "3PT%",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · 3PT% · Last 10 games",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed rebounds last two away games
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-     "side": "away",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Rebounds",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Rebounds",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Rebounds",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Rebounds · Last 2 games · Away",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed AST at home by month
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-     "side": "home",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Month",
+-       },
+-       "y": {
+-         "label": "Assists",
+-       },
+-     },
+-     "kind": "bar",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Assists",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Month",
+-         "Assists",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Assists · By month · Home",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed MIN on the road
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-     "side": "away",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Minutes",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Minutes",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Minutes",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Minutes · This season · Away",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Reed REB last 12 games at home
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-     "side": "home",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Rebounds",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Rebounds",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Rebounds",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Rebounds · Last 12 games · Home",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Rowan Bell minutes this season
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h6",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Minutes",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Minutes",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Minutes",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Minutes · This season",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Montgomery-Wellington points
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h5",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · This season",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Lakers points last 3 games
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "team-games",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · Last 3 games",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses LA Lakers plus minus away
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "team-games",
+-     "side": "away",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Plus-minus",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Plus-minus",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Plus-minus",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Plus-minus · This season · Away",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Los Angeles Lakers points by month
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "team-games",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Month",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "bar",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Month",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · By month",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses LAL points home last 4 games
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "team-games",
+-     "side": "home",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Game",
+-       },
+-       "y": {
+-         "label": "Points",
+-       },
+-     },
+-     "kind": "line",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "Points",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Game",
+-         "Points",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · Points · Last 4 games · Home",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > parses Lakers 3PT% by month
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'chart', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "kind": "chart",
+-   "request": {
+-     "kind": "team-monthly",
+-   },
+-   "spec": {
+-     "axes": {
+-       "x": {
+-         "label": "Month",
+-       },
+-       "y": {
+-         "label": "3PT%",
+-       },
+-     },
+-     "kind": "bar",
+-     "series": [
+-       {
+-         "column": 1,
+-         "label": "3PT%",
+-       },
+-     ],
+-     "table": {
+-       "columns": [
+-         "Month",
+-         "3PT%",
+-       ],
+-       "rows": [],
+-     },
+-     "title": StringContaining " · 3PT% · By month",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:34:45
+     32|     ["Lakers 3PT% by month", { kind: "team-monthly" }, "3PT%", "By mon…
+     33|   ])("parses %s", (question, request, stat, span, axis) => {
+     34|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     35|       kind: "chart",
+     36|       request,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Who should close?" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "trade Reed points" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points in 2020" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points last 0 games" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points last 3 game" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points last 1.5 games" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points this season by month last 2 games" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points home away" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Reed points last 1 games vs Boston" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Lakers rebounds this season" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Lakers 3PT% by month home" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Lakers 3PT% last 10 games" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Lakers 3PT% and points by month" with usable examples
+ FAIL  src/model/ask/ask.test.ts > Ask questions > refuses "Do we bet on the Lakers?" with usable examples
+AssertionError: expected { kind: 'refusal' } to match object { kind: 'refusal', examples: [ …(3) ] }
+
+- Expected
++ Received
+
+  {
+-   "examples": [
+-     "Reed points last 5 games",
+-     "Reed assists this season",
+-     "Lakers 3PT% by month",
+-   ],
+    "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:55:45
+     53|     "Lakers 3PT% and points by month", "Do we bet on the Lakers?",
+     54|   ])("refuses %j with usable examples", (question) => {
+     55|     expect(parseQuestion(question, roster)).toMatchObject({
+       |                                             ^
+     56|       kind: "refusal",
+     57|       examples: ["Reed points last 5 games", "Reed assists this season…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/29]⎯
+
+ FAIL  src/model/ask/ask.test.ts > Ask questions > prefers an exact full name and refuses an ambiguous surname
+AssertionError: expected { kind: 'refusal' } to match object { request: { kind: 'player', …(1) } }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "request": {
+-     "kind": "player",
+-     "playerId": "h1",
+-   },
++   "kind": "refusal",
+  }
+
+ ❯ src/model/ask/ask.test.ts:64:56
+     62|     const shared = [...roster, { id: "another", name: "Taylor Reed" }];
+     63|     expect(parseQuestion("Reed points", shared)).toMatchObject({ kind:…
+     64|     expect(parseQuestion("Avery Reed points", shared)).toMatchObject({
+       |                                                        ^
+     65|       request: { kind: "player", playerId: "h1" },
+     66|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/29]⎯
+
+ FAIL  src/screens/ask/AskScreen.test.tsx > Ask screen > answers Reed points last 5 games from the fixture
+TestingLibraryElementError: Unable to find role="button" and name "Reed points last 5 games"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/ask/AskScreen.test.tsx:22:34
+     20|   ])("answers %s from the fixture", async (example, title, values) => {
+     21|     openAsk();
+     22|     fireEvent.click(await screen.findByRole("button", { name: example …
+       |                                  ^
+     23|     expect(await screen.findByRole("img", { name: title })).toBeTruthy…
+     24|     const table = screen.getByRole("table", { name: "Chart data" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/29]⎯
+
+ FAIL  src/screens/ask/AskScreen.test.tsx > Ask screen > answers Reed assists this season from the fixture
+TestingLibraryElementError: Unable to find role="button" and name "Reed assists this season"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/ask/AskScreen.test.tsx:22:34
+     20|   ])("answers %s from the fixture", async (example, title, values) => {
+     21|     openAsk();
+     22|     fireEvent.click(await screen.findByRole("button", { name: example …
+       |                                  ^
+     23|     expect(await screen.findByRole("img", { name: title })).toBeTruthy…
+     24|     const table = screen.getByRole("table", { name: "Chart data" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/29]⎯
+
+ FAIL  src/screens/ask/AskScreen.test.tsx > Ask screen > answers Lakers 3PT% by month from the fixture
+TestingLibraryElementError: Unable to find role="button" and name "Lakers 3PT% by month"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/ask/AskScreen.test.tsx:22:34
+     20|   ])("answers %s from the fixture", async (example, title, values) => {
+     21|     openAsk();
+     22|     fireEvent.click(await screen.findByRole("button", { name: example …
+       |                                  ^
+     23|     expect(await screen.findByRole("img", { name: title })).toBeTruthy…
+     24|     const table = screen.getByRole("table", { name: "Chart data" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/29]⎯
+
+ FAIL  src/screens/ask/AskScreen.test.tsx > Ask screen > submits through the question form and preserves focus on refusal
+TestingLibraryElementError: Unable to find role="button" and name "Reed points last 5 games"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/ask/AskScreen.test.tsx:32:18
+     30|   it("submits through the question form and preserves focus on refusal…
+     31|     openAsk();
+     32|     await screen.findByRole("button", { name: "Reed points last 5 game…
+       |                  ^
+     33|     const input = screen.getByRole("searchbox", { name: "Your question…
+     34|     expect(input.getAttribute("enterkeyhint")).toBe("search");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/29]⎯
+
+ FAIL  src/screens/ask/AskScreen.test.tsx > Ask screen > shows an empty answer for a supported question with sparse data
+TestingLibraryElementError: Unable to find role="button" and name "Lakers 3PT% by month"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell"
+    >
+      <header
+        class="shell-head"
+        style="background-image: linear-gradient(to bottom, transparent 0%, var(--bg) 100%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+      >
+        <span
+          aria-hidden="true"
+          class="shell-mark"
+        />
+        <span
+          class="shell-title"
+        >
+          Lakers
+        </span>
+      </header>
+      <main
+        class="shell-main"
+      />
+      <nav
+        aria-label="Screens"
+        class="shell-nav"
+      />
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/ask/AskScreen.test.tsx:45:34
+     43|   it("shows an empty answer for a supported question with sparse data"…
+     44|     openAsk("sparse");
+     45|     fireEvent.click(await screen.findByRole("button", { name: "Lakers …
+       |                                  ^
+     46|     expect(await screen.findByText("No matching stats are available.")…
+     47|     expect(screen.queryByRole("img")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/29]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  43 failed (43)
+   Start at  09:37:09
+   Duration  6.66s (tests 69%, environment 22%, transform 5%, import 4%)
+
