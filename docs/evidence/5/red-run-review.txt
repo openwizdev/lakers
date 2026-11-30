@@ -1,0 +1,46 @@
+
+ RUN  v5.1.2 <repo>
+
+ ❯ src/charts/charts.test.tsx (15 tests | 3 failed) 153ms
+   ❯ review fixes (3)
+     × R1: all-negative bars grow from zero, so their lengths keep the values' 5:1 ratio 8ms
+     × R2: line labels on the plot sit on an opaque backing that passes 4.5:1 7ms
+     × R2: area labels on the plot sit on an opaque backing that passes 4.5:1 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/charts/charts.test.tsx > review fixes > R1: all-negative bars grow from zero, so their lengths keep the values' 5:1 ratio
+AssertionError: expected 10.999999999999988 to be close to 5, received difference is 5.999999999999988, but expected 0.000005
+ ❯ src/charts/charts.test.tsx:113:39
+    111|     );
+    112|     expect(heights).toHaveLength(2);
+    113|     expect(heights[0]! / heights[1]!).toBeCloseTo(5, 5);
+       |                                       ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/charts/charts.test.tsx > review fixes > R2: line labels on the plot sit on an opaque backing that passes 4.5:1
+ FAIL  src/charts/charts.test.tsx > review fixes > R2: area labels on the plot sit on an opaque backing that passes 4.5:1
+AssertionError: expected 'circle' to be 'rect' // Object.is equality
+
+Expected: "rect"
+Received: "circle"
+
+ ❯ src/charts/charts.test.tsx:121:46
+    119|     for (const text of labels) {
+    120|       const backing = text.previousElementSibling;
+    121|       expect(backing?.tagName.toLowerCase()).toBe("rect");
+       |                                              ^
+    122|       expect(backing?.getAttribute("fill")).toMatch(/^#[0-9A-Fa-f]{6}$…
+    123|       expect(contrastRatio(text.getAttribute("fill")!, backing!.getAtt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  09:27:51
+   Duration  931ms (environment 53%, tests 19%, import 19%, transform 8%, worker 1%)
+

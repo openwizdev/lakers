@@ -98,6 +98,42 @@ describe("Chart", () => {
   });
 });
 
+describe("review fixes", () => {
+  it("R1: all-negative bars grow from zero, so their lengths keep the values' 5:1 ratio", () => {
+    const minus: ChartSpec = {
+      ...bar,
+      title: "Plus-minus by month",
+      axes: { x: { label: "Month" }, y: { label: "+/-" } },
+      table: { columns: ["Month", "+/-"], rows: [["Oct", -10], ["Nov", -2]] },
+    };
+    const heights = [...figure(minus).querySelectorAll('rect[fill^="url("]')].map((r) =>
+      Number(r.getAttribute("height")),
+    );
+    expect(heights).toHaveLength(2);
+    expect(heights[0]! / heights[1]!).toBeCloseTo(5, 5);
+  });
+
+  it.each([line, area])("R2: $kind labels on the plot sit on an opaque backing that passes 4.5:1", (spec) => {
+    const labels = [...figure(spec).querySelectorAll("svg text[data-mark]")];
+    expect(labels.length).toBeGreaterThan(0);
+    for (const text of labels) {
+      const backing = text.previousElementSibling;
+      expect(backing?.tagName.toLowerCase()).toBe("rect");
+      expect(backing?.getAttribute("fill")).toMatch(/^#[0-9A-Fa-f]{6}$/);
+      expect(contrastRatio(text.getAttribute("fill")!, backing!.getAttribute("fill")!)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+function contrastRatio(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = toLinear(hex) as [number, number, number];
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 // Viénot, Brettel and Mollon (1999) dichromat simulation in linear RGB.
 const sims: Record<string, number[][]> = {
   protanopia: [[0.11238, 0.88762, 0], [0.11238, 0.88762, 0], [0.00401, -0.00401, 1]],
