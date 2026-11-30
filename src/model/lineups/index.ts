@@ -88,10 +88,19 @@ export function buildStints({ side, starters, plays, endsAt }: StintInput): Line
   return stints;
 }
 
+export interface Reconstruction {
+  stints: LineupStint[];
+  problem: "no-starters" | "no-plays" | "unpaired-substitution" | null;
+}
+
+export function reconstruct(input: StintInput): Reconstruction {
+  return { stints: buildStints(input), problem: null };
+}
+
 /** The side's stints for a game: its box score's five starters, to the game's end so far. */
-export function gameStints(game: GameResponse, side: Side): LineupStint[] {
+export function gameStints(game: GameResponse, side: Side): Reconstruction {
   const starters = (game.boxScore?.[side] ?? []).filter((row) => row.starter).map((row) => row.player.id);
-  return buildStints({ side, starters, plays: game.plays, endsAt: gameEnd(game.game) });
+  return reconstruct({ side, starters, plays: game.plays, endsAt: gameEnd(game.game) });
 }
 
 export interface Lineup {

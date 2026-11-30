@@ -68,7 +68,7 @@ function LineupList({ rows }: { rows: readonly Row[] }) {
 export function LineupsView({ game }: { game: GameResponse }) {
   const { rows, pick } = useMemo(() => {
     const names = surnames(game);
-    const lineups = summarize(gameStints(game, lakersSide(game)));
+    const lineups = summarize(gameStints(game, lakersSide(game)).stints);
     const byMinutes = [...lineups].sort((a, b) => b.seconds - a.seconds);
     const rows: Row[] = byMinutes.map((lineup, i) => ({
       tag: `L${i + 1}`,

@@ -68,4 +68,30 @@ describe("Lineup lab", () => {
     render(<LineupsView game={{ ...base, boxScore: null }} />);
     expect(screen.getByText(/no lineup data/i)).toBeTruthy();
   });
+
+  it("R1: with no play-by-play it shows no lineups and no pick", () => {
+    render(<LineupsView game={{ ...base, plays: [] }} />);
+    expect(screen.queryByRole("heading", { name: "Who should close" })).toBeNull();
+    expect(screen.getByText(/play-by-play/i)).toBeTruthy();
+  });
+
+  it("R2: a substitution split into out and in records keeps both lineups", () => {
+    const [, swap] = base.plays;
+    if (swap?.kind !== "substitution") throw new Error("the fixture's second play is its substitution");
+    const split: GameResponse = { ...base, plays: [base.plays[0]!, { ...swap, id: "out", player: null },
+      { ...swap, id: "in", playerOut: null }, base.plays[2]!] };
+    render(<LineupsView game={split} />);
+    const [first, second] = rows("By minutes");
+    expect([first, second].map((r) => r?.match(/24:00/) !== null)).toEqual([true, true]);
+    expect(second).toContain("Bell");
+  });
+
+  it.each([
+    ["with lineups", base],
+    ["without lineup data", { ...base, boxScore: null }],
+  ])("R3: shows when the sources disagree, %s", (_, game) => {
+    render(<LineupsView game={{ ...game, sources: fixtures.disagreement.game.sources }} />);
+    const note = screen.getByText(/sources disagree/i);
+    expect(note.textContent).toMatch(/home score.*clock.*Fixture A/);
+  });
 });

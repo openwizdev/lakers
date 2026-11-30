@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fixtures, lineupStints } from "../../contract/fixtures";
 import type { LineupStint, Play, Side } from "../../contract/types";
-import { buildStints, closers, gameStints, summarize } from "./index";
+import { buildStints, closers, gameStints, reconstruct, summarize } from "./index";
 
 const ids = (n: number) => `p${n}`;
 const starters = [1, 2, 3, 4, 5].map(ids);
@@ -12,9 +12,10 @@ function shot(team: Side, points: number, clock: number): Play {
   return { id: `s${++seq}`, kind: "shot", team, player: null, points, period: 1, clock, scoreAfter: null,
     possession: team === "home" ? "away" : "home", description: "" };
 }
-function sub(team: Side, inId: string, outId: string, clock: number): Play {
-  return { id: `s${++seq}`, kind: "substitution", team, player: { id: inId, name: inId },
-    playerOut: { id: outId, name: outId }, points: 0, period: 1, clock, scoreAfter: null, possession: null, description: "" };
+function sub(team: Side, inId: string | null, outId: string | null, clock: number): Play {
+  return { id: `s${++seq}`, kind: "substitution", team, player: inId ? { id: inId, name: inId } : null,
+    playerOut: outId ? { id: outId, name: outId } : null, points: 0, period: 1, clock, scoreAfter: null, possession: null,
+    description: "" };
 }
 
 // Hand count, home side. L1 = p1-p5, L2 = p1-p4 with p6.
@@ -28,7 +29,7 @@ const handGame = [
 
 describe("stints", () => {
   it("rebuilds the lineups fixture's stints, which sum to the game's 48 minutes", () => {
-    const stints = gameStints(fixtures.lineups.game, "home");
+    const { stints } = gameStints(fixtures.lineups.game, "home");
     expect(stints.reduce((total, s) => total + s.endsAt - s.startsAt, 0)).toBe(48 * 60);
     // The contract's fixture stints, without possessions (the engine counts its own).
     const shape = (s: LineupStint) => [s.team, s.playerIds, s.startsAt, s.endsAt, s.pointsFor, s.pointsAgainst];
@@ -37,7 +38,7 @@ describe("stints", () => {
 
   it("adds five minutes for each overtime period", () => {
     const game = fixtures["close-finish"].game;
-    const stints = gameStints({ ...game, game: { ...game.game, period: 5 } }, "home");
+    const { stints } = gameStints({ ...game, game: { ...game.game, period: 5 } }, "home");
     expect(stints).toHaveLength(1);
     expect(stints[0]!.endsAt).toBe(53 * 60);
   });
@@ -49,6 +50,38 @@ describe("stints", () => {
       [220, 520, "p1 p2 p3 p4 p6"],
       [520, 720, "p1 p2 p3 p4 p5"],
     ]);
+  });
+});
+
+describe("review fixes", () => {
+  it("R1: a started game with no plays has no lineups, not a full-game starting five", () => {
+    expect(gameStints({ ...fixtures.lineups.game, plays: [] }, "home")).toEqual({ stints: [], problem: "no-plays" });
+  });
+
+  it("R2: split substitutions at one stoppage pair up, in either order and however many", () => {
+    // p6 and p7 in for p5 and p4 at 3:40, as four one-sided events: out, out, in, in.
+    const plays = [shot("home", 2, 700), sub("home", null, "p5", 500), sub("home", null, "p4", 500),
+      sub("home", "p6", null, 500), sub("home", "p7", null, 500), shot("away", 3, 300)];
+    const { stints, problem } = reconstruct({ side: "home", starters, plays, endsAt: 720 });
+    expect(problem).toBeNull();
+    expect(stints.map((s) => [s.startsAt, s.endsAt, s.playerIds.join(" "), s.pointsFor - s.pointsAgainst])).toEqual([
+      [0, 220, "p1 p2 p3 p4 p5", 2],
+      [220, 720, "p1 p2 p3 p6 p7", -3],
+    ]);
+  });
+
+  it("R2: an in-only event before its out-only partner still pairs", () => {
+    const plays = [sub("home", "p6", null, 500), sub("home", null, "p5", 500), shot("away", 3, 300)];
+    const { stints } = reconstruct({ side: "home", starters, plays, endsAt: 720 });
+    expect(stints.map((s) => s.playerIds.join(" "))).toEqual(["p1 p2 p3 p4 p5", "p1 p2 p3 p4 p6"]);
+  });
+
+  it.each([
+    ["an out with no in by the next stoppage", [sub("home", null, "p5", 500), shot("away", 3, 300)]],
+    ["a player out who isn't on the floor", [sub("home", "p6", "p9", 500)]],
+    ["a player in who is already on", [sub("home", "p2", "p5", 500)]],
+  ])("R2: %s leaves the lineups unknown, never credited to the wrong five", (_, plays) => {
+    expect(reconstruct({ side: "home", starters, plays, endsAt: 720 })).toEqual({ stints: [], problem: "unpaired-substitution" });
   });
 });
 
