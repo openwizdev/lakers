@@ -1,0 +1,481 @@
+ RUN  v5.1.2 .
+ ❯ src/model/insights/insights.test.ts (15 tests | 1 failed) 29ms
+   ❯ team pace and defense by month (4)
+     × says trends are not available when no month has numbers, instead of calling it a short sample 4ms
+ ❯ src/screens/insights/InsightsScreen.test.tsx (5 tests | 1 failed) 1116ms
+   ❯ Insights screen (4)
+     × says team trends are not available when the season has none, never a short sample 1007ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/screens/insights/InsightsScreen.test.tsx > Insights screen > says team trends are not available when the season has none, never a short sample
+TestingLibraryElementError: Unable to find an element with the text: Team trends are not available yet. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+  <div>
+    <div
+      class="insights"
+    >
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <div
+          class="insights-lead"
+        >
+          <h1
+            class="insights-title"
+          >
+            Insights
+          </h1>
+          <span
+            class="chip"
+            data-tone="gold"
+            title="These are trends from past games, not advice"
+          >
+            Not advice
+          </span>
+        </div>
+        <p
+          class="insight-sentence"
+        >
+          Trends from past games for fantasy and betting-minded fans. These are numbers, not advice, and nothing here links out.
+        </p>
+        <fieldset
+          class="insights-thresholds"
+        >
+          <legend>
+            Hit-rate threshold
+          </legend>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="10"
+            />
+            <span>
+              10
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="15"
+            />
+            <span>
+              15
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              checked=""
+              name="insights-threshold"
+              type="radio"
+              value="20"
+            />
+            <span>
+              20
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="25"
+            />
+            <span>
+              25
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="30"
+            />
+            <span>
+              30
+            </span>
+          </label>
+          <span
+            class="insights-unit"
+          >
+            points
+          </span>
+        </fieldset>
+      </section>
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <header
+          class="card-head"
+        >
+          <h2
+            class="card-title"
+          >
+            Players
+          </h2>
+          <span
+            class="card-meta"
+          >
+            <span
+              class="chip"
+              data-tone="gold"
+              title="These are trends from past games, not advice"
+            >
+              Not advice
+            </span>
+          </span>
+        </header>
+        <p
+          class="insight-sentence"
+        >
+          No players on the roster yet.
+        </p>
+      </section>
+      <div
+        class="insights-grid"
+      >
+        <section
+          class="card"
+          data-layer="base"
+        >
+          <header
+            class="card-head"
+          >
+            <h2
+              class="card-title"
+            >
+              LAL pace
+            </h2>
+            <span
+              class="card-meta"
+            >
+              <span
+                class="chip"
+                data-tone="gold"
+                title="These are trends from past games, not advice"
+              >
+                Not advice
+              </span>
+            </span>
+          </header>
+          <p
+            class="insight-short"
+          >
+            Not enough games yet
+          </p>
+          <p
+            class="insight-sentence"
+          >
+            This trend needs 
+            2
+            months
+             with stats; 
+            0
+             so far.
+          </p>
+        </section>
+        <section
+          class="card"
+          data-layer="base"
+        >
+          <header
+            class="card-head"
+          >
+            <h2
+              class="card-title"
+            >
+              LAL defense
+            </h2>
+            <span
+              class="card-meta"
+            >
+              <span
+                class="chip"
+                data-tone="gold"
+                title="These are trends from past games, not advice"
+              >
+                Not advice
+              </span>
+            </span>
+          </header>
+          <p
+            class="insight-short"
+          >
+            Not enough games yet
+          </p>
+          <p
+            class="insight-sentence"
+          >
+            This trend needs 
+            2
+            months
+             with stats; 
+            0
+             so far.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+Ignored nodes: comments, script, style
+  <div>
+    <div
+      class="insights"
+    >
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <div
+          class="insights-lead"
+        >
+          <h1
+            class="insights-title"
+          >
+            Insights
+          </h1>
+          <span
+            class="chip"
+            data-tone="gold"
+            title="These are trends from past games, not advice"
+          >
+            Not advice
+          </span>
+        </div>
+        <p
+          class="insight-sentence"
+        >
+          Trends from past games for fantasy and betting-minded fans. These are numbers, not advice, and nothing here links out.
+        </p>
+        <fieldset
+          class="insights-thresholds"
+        >
+          <legend>
+            Hit-rate threshold
+          </legend>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="10"
+            />
+            <span>
+              10
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="15"
+            />
+            <span>
+              15
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              checked=""
+              name="insights-threshold"
+              type="radio"
+              value="20"
+            />
+            <span>
+              20
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="25"
+            />
+            <span>
+              25
+            </span>
+          </label>
+          <label
+            class="insights-threshold"
+          >
+            <input
+              name="insights-threshold"
+              type="radio"
+              value="30"
+            />
+            <span>
+              30
+            </span>
+          </label>
+          <span
+            class="insights-unit"
+          >
+            points
+          </span>
+        </fieldset>
+      </section>
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <header
+          class="card-head"
+        >
+          <h2
+            class="card-title"
+          >
+            Players
+          </h2>
+          <span
+            class="card-meta"
+          >
+            <span
+              class="chip"
+              data-tone="gold"
+              title="These are trends from past games, not advice"
+            >
+              Not advice
+            </span>
+          </span>
+        </header>
+        <p
+          class="insight-sentence"
+        >
+          No players on the roster yet.
+        </p>
+      </section>
+      <div
+        class="insights-grid"
+      >
+        <section
+          class="card"
+          data-layer="base"
+        >
+          <header
+            class="card-head"
+          >
+            <h2
+              class="card-title"
+            >
+              LAL pace
+            </h2>
+            <span
+              class="card-meta"
+            >
+              <span
+                class="chip"
+                data-tone="gold"
+                title="These are trends from past games, not advice"
+              >
+                Not advice
+              </span>
+            </span>
+          </header>
+          <p
+            class="insight-short"
+          >
+            Not enough games yet
+          </p>
+          <p
+            class="insight-sentence"
+          >
+            This trend needs 
+            2
+            months
+             with stats; 
+            0
+             so far.
+          </p>
+        </section>
+        <section
+          class="card"
+          data-layer="base"
+        >
+          <header
+            class="card-head"
+          >
+            <h2
+              class="card-title"
+            >
+              LAL defense
+            </h2>
+            <span
+              class="card-meta"
+            >
+              <span
+                class="chip"
+                data-tone="gold"
+                title="These are trends from past games, not advice"
+              >
+                Not advice
+              </span>
+            </span>
+          </header>
+          <p
+            class="insight-short"
+          >
+            Not enough games yet
+          </p>
+          <p
+            class="insight-sentence"
+          >
+            This trend needs 
+            2
+            months
+             with stats; 
+            0
+             so far.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/screens/insights/InsightsScreen.test.tsx:52:25
+     50|     window.history.replaceState(null, "", "/insights?fixture=sparse");
+     51|     const { container: root } = render(<InsightsScreen />);
+     52|     expect(await screen.findByText("Team trends are not available yet"…
+       |                         ^
+     53|     expect(screen.queryByText("Not enough games yet")).toBeNull();
+     54|     expect(screen.queryByText(/pace/i)).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/model/insights/insights.test.ts > team pace and defense by month > says trends are not available when no month has numbers, instead of calling it a short sample
+AssertionError: expected { kind: 'team-pace', …(6) } to match object { status: 'unavailable' }
+(6 matching properties omitted from actual)
+- Expected
++ Received
+  {
+-   "status": "unavailable",
++   "status": "short",
+  }
+ ❯ src/model/insights/insights.test.ts:144:25
+    142|     for (const empty of [season([]), season([month("2026-11", {})])]) {
+    143|       for (const insight of teamInsights(empty)) {
+    144|         expect(insight).toMatchObject({ status: "unavailable" });
+       |                         ^
+    145|         expect(insight.sentence).toBe("Monthly team trends are not ava…
+    146|       }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 22 passed (24)
+   Start at  10:30:59
+   Duration  1.87s (environment 48%, tests 39%, import 9%, transform 4%)

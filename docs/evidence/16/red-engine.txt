@@ -1,0 +1,182 @@
+ RUN  v5.1.2 .
+ ❯ src/model/insights/insights.test.ts (14 tests | 14 failed) 17ms
+   ❯ recent form against the season average (5)
+     × matches a hand calculation, skipping games not played or without the stat 7ms
+     × matches a hand calculation on the contract fixture 2ms
+     × says a short log is short instead of giving a trend 1ms
+     × reads minutes and usage changes the same way 1ms
+     × words a drop and a level change plainly 0ms
+   ❯ hit rate over a chosen threshold (4)
+     × counts games at or above the threshold in the last ten played 0ms
+     × looks only at the last ten games 0ms
+     × matches a hand calculation on the contract fixture and changes with the threshold 0ms
+     × says a short log is short 0ms
+   ❯ team pace and defense by month (3)
+     × compares the latest two months with numbers 0ms
+     × words a slide in rank and an ordinal past ten 0ms
+     × says one month is not enough 0ms
+   ❯ every insight (2)
+     × lists the player and team trends in a fixed order 0ms
+     × never uses a tip word 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/model/insights/insights.test.ts > recent form against the season average > matches a hand calculation, skipping games not played or without the stat
+Error: not built
+ ❯ recentForm src/model/insights/index.ts:74:9
+     72|
+     73| export function recentForm(_log: PlayerGameLog, _stat: PlayerStat = "p…
+     74|   throw new Error("not built");
+       |         ^
+     75| }
+     76| export function minutesTrend(_log: PlayerGameLog): Insight {
+ ❯ src/model/insights/insights.test.ts:36:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+ FAIL  src/model/insights/insights.test.ts > recent form against the season average > matches a hand calculation on the contract fixture
+Error: not built
+ ❯ recentForm src/model/insights/index.ts:74:9
+     72|
+     73| export function recentForm(_log: PlayerGameLog, _stat: PlayerStat = "p…
+     74|   throw new Error("not built");
+       |         ^
+     75| }
+     76| export function minutesTrend(_log: PlayerGameLog): Insight {
+ ❯ src/model/insights/insights.test.ts:47:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+ FAIL  src/model/insights/insights.test.ts > recent form against the season average > says a short log is short instead of giving a trend
+Error: not built
+ ❯ recentForm src/model/insights/index.ts:74:9
+     72|
+     73| export function recentForm(_log: PlayerGameLog, _stat: PlayerStat = "p…
+     74|   throw new Error("not built");
+       |         ^
+     75| }
+     76| export function minutesTrend(_log: PlayerGameLog): Insight {
+ ❯ src/model/insights/insights.test.ts:55:19
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+ FAIL  src/model/insights/insights.test.ts > recent form against the season average > reads minutes and usage changes the same way
+Error: not built
+ ❯ minutesTrend src/model/insights/index.ts:77:9
+     75| }
+     76| export function minutesTrend(_log: PlayerGameLog): Insight {
+     77|   throw new Error("not built");
+       |         ^
+     78| }
+     79| export function usageTrend(_log: PlayerGameLog): Insight {
+ ❯ src/model/insights/insights.test.ts:65:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+ FAIL  src/model/insights/insights.test.ts > recent form against the season average > words a drop and a level change plainly
+Error: not built
+ ❯ recentForm src/model/insights/index.ts:74:9
+     72|
+     73| export function recentForm(_log: PlayerGameLog, _stat: PlayerStat = "p…
+     74|   throw new Error("not built");
+       |         ^
+     75| }
+     76| export function minutesTrend(_log: PlayerGameLog): Insight {
+ ❯ src/model/insights/insights.test.ts:79:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+ FAIL  src/model/insights/insights.test.ts > hit rate over a chosen threshold > counts games at or above the threshold in the last ten played
+Error: not built
+ ❯ hitRate src/model/insights/index.ts:83:9
+     81| }
+     82| export function hitRate(_log: PlayerGameLog, _stat: PlayerStat, _thres…
+     83|   throw new Error("not built");
+       |         ^
+     84| }
+     85| export function paceTrend(_season: SeasonSnapshot): Insight {
+ ❯ src/model/insights/insights.test.ts:87:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+ FAIL  src/model/insights/insights.test.ts > hit rate over a chosen threshold > looks only at the last ten games
+Error: not built
+ ❯ hitRate src/model/insights/index.ts:83:9
+     81| }
+     82| export function hitRate(_log: PlayerGameLog, _stat: PlayerStat, _thres…
+     83|   throw new Error("not built");
+       |         ^
+     84| }
+     85| export function paceTrend(_season: SeasonSnapshot): Insight {
+ ❯ src/model/insights/insights.test.ts:96:21
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+ FAIL  src/model/insights/insights.test.ts > hit rate over a chosen threshold > matches a hand calculation on the contract fixture and changes with the threshold
+Error: not built
+ ❯ hitRate src/model/insights/index.ts:83:9
+     81| }
+     82| export function hitRate(_log: PlayerGameLog, _stat: PlayerStat, _thres…
+     83|   throw new Error("not built");
+       |         ^
+     84| }
+     85| export function paceTrend(_season: SeasonSnapshot): Insight {
+ ❯ src/model/insights/insights.test.ts:104:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+ FAIL  src/model/insights/insights.test.ts > hit rate over a chosen threshold > says a short log is short
+Error: not built
+ ❯ hitRate src/model/insights/index.ts:83:9
+     81| }
+     82| export function hitRate(_log: PlayerGameLog, _stat: PlayerStat, _thres…
+     83|   throw new Error("not built");
+       |         ^
+     84| }
+     85| export function paceTrend(_season: SeasonSnapshot): Insight {
+ ❯ src/model/insights/insights.test.ts:109:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+ FAIL  src/model/insights/insights.test.ts > team pace and defense by month > compares the latest two months with numbers
+Error: not built
+ ❯ paceTrend src/model/insights/index.ts:86:9
+     84| }
+     85| export function paceTrend(_season: SeasonSnapshot): Insight {
+     86|   throw new Error("not built");
+       |         ^
+     87| }
+     88| export function defenseTrend(_season: SeasonSnapshot): Insight {
+ ❯ src/model/insights/insights.test.ts:121:24
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+ FAIL  src/model/insights/insights.test.ts > team pace and defense by month > words a slide in rank and an ordinal past ten
+Error: not built
+ ❯ defenseTrend src/model/insights/index.ts:89:9
+     87| }
+     88| export function defenseTrend(_season: SeasonSnapshot): Insight {
+     89|   throw new Error("not built");
+       |         ^
+     90| }
+     91| export function playerInsights(_log: PlayerGameLog, _threshold: number…
+ ❯ src/model/insights/insights.test.ts:135:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+ FAIL  src/model/insights/insights.test.ts > team pace and defense by month > says one month is not enough
+Error: not built
+ ❯ paceTrend src/model/insights/index.ts:86:9
+     84| }
+     85| export function paceTrend(_season: SeasonSnapshot): Insight {
+     86|   throw new Error("not built");
+       |         ^
+     87| }
+     88| export function defenseTrend(_season: SeasonSnapshot): Insight {
+ ❯ src/model/insights/insights.test.ts:142:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+ FAIL  src/model/insights/insights.test.ts > every insight > lists the player and team trends in a fixed order
+Error: not built
+ ❯ playerInsights src/model/insights/index.ts:92:9
+     90| }
+     91| export function playerInsights(_log: PlayerGameLog, _threshold: number…
+     92|   throw new Error("not built");
+       |         ^
+     93| }
+     94| export function teamInsights(_season: SeasonSnapshot): Insight[] {
+ ❯ src/model/insights/insights.test.ts:154:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+ FAIL  src/model/insights/insights.test.ts > every insight > never uses a tip word
+Error: not built
+ ❯ playerInsights src/model/insights/index.ts:92:9
+     90| }
+     91| export function playerInsights(_log: PlayerGameLog, _threshold: number…
+     92|   throw new Error("not built");
+       |         ^
+     93| }
+     94| export function teamInsights(_season: SeasonSnapshot): Insight[] {
+ ❯ src/model/insights/insights.test.ts:149:52
+ ❯ src/model/insights/insights.test.ts:149:29
+ ❯ all src/model/insights/insights.test.ts:148:56
+ ❯ src/model/insights/insights.test.ts:160:22
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+   Start at  09:39:13
+   Duration  1.45s (environment 83%, transform 12%, import 2%, tests 1%, worker 1%)

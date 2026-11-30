@@ -1,0 +1,96 @@
+ RUN  v5.1.2 .
+ ❯ src/screens/insights/InsightsScreen.test.tsx (5 tests | 5 failed) 4037ms
+   ❯ Insights screen (4)
+     × labels the screen and every card not advice 1020ms
+     × contains no outbound link 1003ms
+     × recounts the hit rate when the threshold changes 1002ms
+     × shows the not-enough-games state for a sparse season 1004ms
+   ❯ Insight cards (1)
+     × show the not-enough-games state for short logs, without a chart 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/screens/insights/InsightsScreen.test.tsx > Insights screen > labels the screen and every card not advice
+TestingLibraryElementError: Unable to find an element with the text: Pace. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+  <div />
+Ignored nodes: comments, script, style
+  <div />
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ open src/screens/insights/InsightsScreen.test.tsx:16:16
+     14|   window.history.replaceState(null, "", `/insights?fixture=${fixture}`…
+     15|   const { container } = render(<InsightsScreen />);
+     16|   await screen.findAllByText("Pace", { exact: false });
+       |                ^
+     17|   return container;
+     18| }
+ ❯ src/screens/insights/InsightsScreen.test.tsx:22:24
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+ FAIL  src/screens/insights/InsightsScreen.test.tsx > Insights screen > contains no outbound link
+TestingLibraryElementError: Unable to find an element with the text: Pace. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+  <div />
+Ignored nodes: comments, script, style
+  <div />
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ open src/screens/insights/InsightsScreen.test.tsx:16:16
+     14|   window.history.replaceState(null, "", `/insights?fixture=${fixture}`…
+     15|   const { container } = render(<InsightsScreen />);
+     16|   await screen.findAllByText("Pace", { exact: false });
+       |                ^
+     17|   return container;
+     18| }
+ ❯ src/screens/insights/InsightsScreen.test.tsx:32:24
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+ FAIL  src/screens/insights/InsightsScreen.test.tsx > Insights screen > recounts the hit rate when the threshold changes
+TestingLibraryElementError: Unable to find an element with the text: Pace. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+  <div />
+Ignored nodes: comments, script, style
+  <div />
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ open src/screens/insights/InsightsScreen.test.tsx:16:16
+     14|   window.history.replaceState(null, "", `/insights?fixture=${fixture}`…
+     15|   const { container } = render(<InsightsScreen />);
+     16|   await screen.findAllByText("Pace", { exact: false });
+       |                ^
+     17|   return container;
+     18| }
+ ❯ src/screens/insights/InsightsScreen.test.tsx:41:11
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+ FAIL  src/screens/insights/InsightsScreen.test.tsx > Insights screen > shows the not-enough-games state for a sparse season
+TestingLibraryElementError: Unable to find an element with the text: Pace. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+  <div />
+Ignored nodes: comments, script, style
+  <div />
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ open src/screens/insights/InsightsScreen.test.tsx:16:16
+     14|   window.history.replaceState(null, "", `/insights?fixture=${fixture}`…
+     15|   const { container } = render(<InsightsScreen />);
+     16|   await screen.findAllByText("Pace", { exact: false });
+       |                ^
+     17|   return container;
+     18| }
+ ❯ src/screens/insights/InsightsScreen.test.tsx:49:24
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+ FAIL  src/screens/insights/InsightsScreen.test.tsx > Insight cards > show the not-enough-games state for short logs, without a chart
+AssertionError: expected [] to have a length of 4 but got +0
+- Expected
++ Received
+- 4
++ 0
+ ❯ src/screens/insights/InsightsScreen.test.tsx:64:17
+     62|     const { container } = render(<InsightCards insights={playerInsight…
+     63|     const all = cards(container);
+     64|     expect(all).toHaveLength(4);
+       |                 ^
+     65|     for (const card of all) {
+     66|       expect(within(card).getByText("Not advice")).toBeTruthy();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  09:40:39
+   Duration  5.56s (tests 77%, environment 20%, import 3%)

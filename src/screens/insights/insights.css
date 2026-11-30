@@ -1,0 +1,140 @@
+/* The Insights tab. Built from the look's tokens (src/design/tokens.css). */
+
+.insights,
+.insights-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.insights .tabs-panel {
+  padding-top: var(--s3);
+}
+
+.insights-lead,
+.insights .card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.insights-title {
+  font-size: var(--fs-xl);
+}
+
+.insight-lead {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+}
+
+.insight-lead .bn {
+  align-items: flex-start;
+}
+
+.insight-change {
+  padding-bottom: 2px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.insight-change[data-tone="good"] {
+  color: var(--good);
+}
+
+.insight-change[data-tone="bad"] {
+  color: var(--bad);
+}
+
+.insights .chart {
+  margin-top: var(--s3);
+}
+
+.insights .chart-title {
+  margin-bottom: var(--s1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.insight-sentence,
+.insights-note {
+  margin: var(--s2) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.insight-short {
+  margin: 0;
+  font-weight: 700;
+}
+
+.insights-thresholds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.insights-thresholds legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--s2);
+  padding: 0;
+  font-weight: 700;
+}
+
+.insights-threshold {
+  position: relative;
+}
+
+.insights-threshold input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.insights-threshold span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  color: var(--purple-text);
+}
+
+.insights-threshold input:checked + span {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+}
+
+.insights-threshold input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.insights-unit {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .insights-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
