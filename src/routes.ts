@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from "react";
+import { Season } from "./screens/season/Season";
 import { InsightsScreen } from "./screens/insights/InsightsScreen";
 
 /** One screen: where it lives, its tab label, and what it renders. */
@@ -10,5 +11,6 @@ export interface ScreenRoute {
 
 /** The screen registry. Each screen ticket adds its one line here. */
 export const routes: ScreenRoute[] = [
+  { path: "/season", label: "Season", element: createElement(Season) },
   { path: "/insights", label: "Insights", element: createElement(InsightsScreen) },
 ];
