@@ -120,6 +120,7 @@ export interface SeasonSnapshot {
   standings: Standing[];
   schedule: GameSummary[];
   trends: TeamTrend[];
+  roster: Player[];
 }
 
 export interface PlayerGame {
