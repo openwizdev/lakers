@@ -67,7 +67,7 @@ it("orders games by date and caps upcoming games and last-ten form", async () =>
   const upcoming = within(await screen.findByRole("list", { name: "Next five games" }));
   const recent = within(screen.getByRole("list", { name: "Last 10 games" }));
   const times = (list: ReturnType<typeof within>) =>
-    list.getAllByRole("listitem").map((item) => item.querySelector("time")?.dateTime.slice(5, 10));
+    list.getAllByRole("listitem").map((item: HTMLElement) => item.querySelector("time")?.dateTime.slice(5, 10));
   expect(times(upcoming)).toEqual(["12-01", "12-02", "12-03", "12-04", "12-05"]);
   expect(times(recent)).toEqual(["11-12", "11-11", "11-10", "11-09", "11-08", "11-07", "11-06", "11-05", "11-04", "11-03"]);
 });
