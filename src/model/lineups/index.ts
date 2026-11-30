@@ -34,18 +34,36 @@ export interface StintInput {
   endsAt: number;
 }
 
+export interface Reconstruction {
+  /** Empty whenever `problem` is set: unknown lineups are never credited to a five. */
+  stints: LineupStint[];
+  problem: "no-starters" | "no-plays" | "unpaired-substitution" | null;
+}
+
+/** The side's five-player stints; see `reconstruct`. */
+export function buildStints(input: StintInput): LineupStint[] {
+  return reconstruct(input).stints;
+}
+
 /**
- * The side's five-player stints, rebuilt from its substitutions. Points count
- * to the stint on the floor; possessions are estimated from the plays'
- * possession changes (null when no play in the game carries one).
+ * The side's five-player stints, rebuilt from its substitutions. A change may
+ * arrive as one paired record or as separate out and in records: those at one
+ * stoppage pair up in order. A change that can't be paired by the next
+ * stoppage, or that doesn't fit who is on the floor, leaves the lineups
+ * unknown. Points count to the stint on the floor; possessions are estimated
+ * from the plays' possession changes (null when no play carries one).
  */
-export function buildStints({ side, starters, plays, endsAt }: StintInput): LineupStint[] {
-  if (starters.length !== 5 || new Set(starters).size !== 5) return [];
+export function reconstruct({ side, starters, plays, endsAt }: StintInput): Reconstruction {
+  if (starters.length !== 5 || new Set(starters).size !== 5) return { stints: [], problem: "no-starters" };
+  if (plays.length === 0) return { stints: [], problem: "no-plays" };
+  const unpaired: Reconstruction = { stints: [], problem: "unpaired-substitution" };
   const tracked = plays.some((p) => p.possession !== null);
   const stints: LineupStint[] = [];
   let five = [...starters];
   let current = open(0);
   let holder: Side | null = null;
+  // One-sided changes waiting for their partner, all at one stoppage.
+  let pending: { stoppage: string; at: number | null; outs: string[]; ins: string[] } | null = null;
 
   function open(startsAt: number): LineupStint {
     return { team: side, playerIds: [...five].sort() as LineupStint["playerIds"], startsAt, endsAt: startsAt,
@@ -59,13 +77,24 @@ export function buildStints({ side, starters, plays, endsAt }: StintInput): Line
 
   for (const play of plays) {
     const at = play.clock === null ? null : elapsed(play.period, play.clock);
-    if (play.kind === "substitution" && play.team === side && play.player && play.playerOut) {
-      const out = five.indexOf(play.playerOut.id);
-      if (out === -1 || five.includes(play.player.id)) continue;
-      five = five.map((id, i) => (i === out ? play.player!.id : id));
-      const start = at ?? current.startsAt;
-      close(start);
-      current = open(Math.max(current.startsAt, Math.min(start, endsAt)));
+    const stoppage = `${play.period}:${play.clock}`;
+    if (pending && play.clock !== null && stoppage !== pending.stoppage) return unpaired;
+    if (play.kind === "substitution" && play.team === side) {
+      if (!play.player && !play.playerOut) continue;
+      pending ??= { stoppage, at, outs: [], ins: [] };
+      if (play.playerOut) pending.outs.push(play.playerOut.id);
+      if (play.player) pending.ins.push(play.player.id);
+      while (pending.outs.length > 0 && pending.ins.length > 0) {
+        const leaving = pending.outs.shift()!;
+        const entering = pending.ins.shift()!;
+        const slot = five.indexOf(leaving);
+        if (slot === -1 || five.includes(entering)) return unpaired;
+        five = five.map((id, i) => (i === slot ? entering : id));
+        const start = pending.at ?? current.startsAt;
+        close(start);
+        current = open(Math.max(current.startsAt, Math.min(start, endsAt)));
+      }
+      if (pending.outs.length === 0 && pending.ins.length === 0) pending = null;
       continue;
     }
     if (play.kind === "shot" && play.points > 0) {
@@ -84,17 +113,9 @@ export function buildStints({ side, starters, plays, endsAt }: StintInput): Line
       holder = play.possession;
     }
   }
+  if (pending) return unpaired;
   close(endsAt);
-  return stints;
-}
-
-export interface Reconstruction {
-  stints: LineupStint[];
-  problem: "no-starters" | "no-plays" | "unpaired-substitution" | null;
-}
-
-export function reconstruct(input: StintInput): Reconstruction {
-  return { stints: buildStints(input), problem: null };
+  return { stints, problem: null };
 }
 
 /** The side's stints for a game: its box score's five starters, to the game's end so far. */

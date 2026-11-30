@@ -13,3 +13,7 @@ The fixture's numbers are tiny by design (one possession each way), so its net r
 ## Builder screenshots
 
 `page-390.png` and `page-1440.png`: `/lineups?fixture=lineups` from `npm run build` served by `vite preview`, captured by headless Chrome at 1x (the 390 capture uses the same iframe crop as the target). These are builder checks; the reviewer's own screenshots remain the proof. Only the Lineups tab shows in the tab bar because it is the only screen registered so far.
+
+## Review fixes (R1 to R3)
+
+`red-run-review.txt`: the 10 review proofs (6 engine, 4 screen) failing at their own assertions before the fix. `reconstruct` and the new `gameStints` shape were first added with the old behaviour, so the reds reach the claims and not a missing export.

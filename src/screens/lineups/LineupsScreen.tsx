@@ -5,7 +5,8 @@ import type { GameResponse } from "../../contract/routes";
 import type { Side } from "../../contract/types";
 import { useGame, useLive } from "../../data/client";
 import { BigNumber, Card, Chip, Tabs } from "../../design";
-import { closers, gameStints, signed, summarize, type Lineup } from "../../model/lineups";
+import type { Disagreement } from "../../contract/source";
+import { closers, gameStints, signed, summarize, type Lineup, type Reconstruction } from "../../model/lineups";
 import "./lineups.css";
 
 /** The Lakers' side in this game; home when neither team is the Lakers. */
@@ -64,18 +65,45 @@ function LineupList({ rows }: { rows: readonly Row[] }) {
   );
 }
 
+const unavailable: Record<NonNullable<Reconstruction["problem"]>, string> = {
+  "no-starters": "No lineup data for this game yet: it needs the starting five.",
+  "no-plays": "No lineup data for this game yet: its play-by-play isn't available.",
+  "unpaired-substitution": "Lineups unavailable: a substitution in the feed couldn't be matched, so minutes and points can't be credited safely.",
+};
+
+const fieldNames: Record<Disagreement["field"], string> = {
+  "score.home": "home score",
+  "score.away": "away score",
+  period: "period",
+  clock: "clock",
+  finalResult: "final result",
+};
+
+/** Says so when the two sources disagree, and which one the screen shows. */
+function Disagreement({ game }: { game: GameResponse }) {
+  const sources = [game.sources, game.game.sources].find((s) => s.kind === "compared" && s.disagreements.length > 0);
+  if (sources?.kind !== "compared") return null;
+  const fields = [...new Set(sources.disagreements.map((d) => fieldNames[d.field]))].join(", ");
+  return (
+    <p className="lineups-sub lineups-warning">
+      Sources disagree on {fields}. Showing {sources.selected.name}; minutes and ratings may shift.
+    </p>
+  );
+}
+
 /** The Lineup lab for one game: who should close, the lineups in two sorts, and their plus-minus. */
 export function LineupsView({ game }: { game: GameResponse }) {
-  const { rows, pick } = useMemo(() => {
+  const { rows, pick, problem } = useMemo(() => {
     const names = surnames(game);
-    const lineups = summarize(gameStints(game, lakersSide(game)).stints);
+    const { stints, problem } = gameStints(game, lakersSide(game));
+    const lineups = summarize(stints);
     const byMinutes = [...lineups].sort((a, b) => b.seconds - a.seconds);
     const rows: Row[] = byMinutes.map((lineup, i) => ({
       tag: `L${i + 1}`,
       five: lineup.playerIds.map((id) => names.get(id) ?? id).join(" · "),
       lineup,
     }));
-    return { rows, pick: closers(lineups)[0] ?? null };
+    return { rows, pick: closers(lineups)[0] ?? null, problem };
   }, [game]);
 
   const { home, away, status } = game.game;
@@ -86,6 +114,7 @@ export function LineupsView({ game }: { game: GameResponse }) {
         {home.abbreviation} vs {away.abbreviation} · {status === "final" ? "Final" : status === "live" ? "Live" : "Not started"}
         {" · "}Updated {new Date(game.updatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
       </p>
+      <Disagreement game={game} />
     </div>
   );
 
@@ -94,7 +123,7 @@ export function LineupsView({ game }: { game: GameResponse }) {
       <div className="lineups">
         {heading}
         <Card title="Lineups">
-          <p className="lineups-empty">No lineup data for this game yet: it needs the starting five and the substitutions.</p>
+          <p className="lineups-empty">{unavailable[problem ?? "no-starters"]}</p>
         </Card>
       </div>
     );

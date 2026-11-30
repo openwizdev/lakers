@@ -30,6 +30,10 @@
   font-size: var(--fs-xs);
 }
 
+.lineups-warning {
+  color: var(--gold);
+}
+
 .lineups-reason {
   font-size: var(--fs-sm);
 }
