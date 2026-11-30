@@ -1,9 +1,8 @@
 {
-  // One strict program for the app (src/), the Pages Functions (functions/)
-  // and the build config. The DOM lib covers fetch, Request and Response;
-  // functions import Workers-only types explicitly, for example
-  //   import type { PagesFunction } from "@cloudflare/workers-types/index";
-  // because the package's global types clash with the DOM lib.
+  // The app (src/) and the build config, under the DOM lib. The Pages
+  // Functions (functions/) need @cloudflare/workers-types, whose globals clash
+  // with the DOM lib, so they get their own functions/tsconfig.json; the
+  // typecheck script checks it too once it exists.
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
@@ -22,5 +21,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "functions", "vite.config.ts", "eslint.config.js"]
+  "include": ["src", "vite.config.ts"]
 }
