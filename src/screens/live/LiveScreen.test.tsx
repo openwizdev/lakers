@@ -19,6 +19,15 @@ async function renderFixture(name: string, panels?: LivePanel[]) {
   await screen.findByTestId("live-ready");
 }
 
+/** Answers /api/live from `live` and /api/game/:id from `game` (a body, or a status code for an error). */
+function stubApi(live: unknown, game: () => unknown) {
+  vi.stubGlobal("fetch", vi.fn(async (path: string) => {
+    const body = path === "/api/live" ? live : game();
+    return typeof body === "number" ? Response.json({ error: "synthetic outage" }, { status: body }) : Response.json(body);
+  }));
+}
+const panel = (title: string) => within(screen.getByRole("heading", { name: title }).closest("section")!);
+
 const board = () => screen.getByRole("region", { name: "Scoreboard" });
 const playTexts = () => within(screen.getByRole("list", { name: "Plays" }))
   .getAllByRole("listitem").map((item) => item.textContent ?? "");
@@ -131,6 +140,46 @@ describe("Live screen against the API", () => {
     await act(async () => vi.advanceTimersByTimeAsync(10_000));
     expect(within(board()).getByLabelText("Los Angeles Lakers score").textContent).toBe("104");
     expect(within(board()).getByText("FINAL")).toBeTruthy();
+  });
+
+  it("says when the game detail can't load, in both detail panels", async () => {
+    stubApi(fixtures["mid-third"].live, () => 502);
+    render(<LiveScreen />);
+    expect(await screen.findByText("Couldn't load the plays: synthetic outage. Retrying.")).toBeTruthy();
+    expect(panel("Box score").getByText("Couldn't load the box score: synthetic outage. Retrying.")).toBeTruthy();
+    expect(screen.queryByText(/^Loading/)).toBeNull();
+  });
+
+  it("keeps loaded detail on a failed refresh and marks it stale", async () => {
+    vi.useFakeTimers();
+    let fail = false;
+    stubApi(fixtures["mid-third"].live, () => fail ? 502 : fixtures["mid-third"].game);
+    render(<LiveScreen />);
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+    fail = true;
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    for (const title of ["Plays", "Box score"]) {
+      expect(panel(title).getByText(/^Updated .+ · Fixture A · Couldn't refresh: synthetic outage\. Retrying\.$/)).toBeTruthy();
+    }
+    expect(panel("Plays").getByText("Avery Reed makes a jump shot")).toBeTruthy();
+    expect(panel("Box score").getByText("Avery Reed")).toBeTruthy();
+  });
+
+  it("labels the detail panels with the detail's own time, source and disagreements", async () => {
+    const reading = { name: "Detail source", updatedAt: "2026-11-14T04:20:00Z" };
+    const mid = fixtures["mid-third"].game;
+    const detail = { ...mid, updatedAt: reading.updatedAt, sources: { kind: "compared", selected: reading,
+      other: { name: "Detail backup", updatedAt: "2026-11-14T04:19:00Z" },
+      disagreements: [{ field: "score.away", selectedValue: 69, otherValue: 71 }] } };
+    stubApi(fixtures["mid-third"].live, () => detail);
+    render(<LiveScreen />);
+    await screen.findByText("Avery Reed makes a jump shot");
+    expect(within(board()).getByText(/^Updated .+ · Fixture A$/)).toBeTruthy();
+    for (const title of ["Plays", "Box score"]) {
+      expect(panel(title).getByText(/^Updated .+ · Detail source$/)).toBeTruthy();
+      expect(panel(title).getByRole("note").textContent)
+        .toBe("Sources disagree: BCC score: 69 here, 71 from Detail backup");
+    }
   });
 
   it("says when the data can't load", async () => {
