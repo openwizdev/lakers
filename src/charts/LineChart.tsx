@@ -1,5 +1,5 @@
 import type { ChartSpec } from "../contract/chart";
-import { DitherPattern, Frame, ReferenceLines, XLabels, usePatternId } from "./Frame";
+import { DitherPattern, Frame, MarkLabel, ReferenceLines, XLabels, usePatternId } from "./Frame";
 import { fillColor, seriesColor } from "./palette";
 import { formatValue, segments, seriesValues, xScale, yScale, type Geometry } from "./scale";
 
@@ -61,17 +61,17 @@ function Series({ spec, g, index, pattern }: { spec: ChartSpec; g: Geometry; ind
       {peak ? (
         <g data-peak="true">
           <circle cx={x(peak.i)} cy={y(peak.v)} r={4.5} fill={color} stroke="var(--bg)" strokeWidth={2} />
-          <text data-mark x={x(peak.i)} y={y(peak.v) - 10} textAnchor="middle" fill={color} className="chart-label">
+          <MarkLabel x={x(peak.i)} y={y(peak.v) - 10} fill={color} anchor={peak === last ? "end" : "middle"}>
             {peak === last ? `${s.label} ${formatValue(peak.v, unit)}` : formatValue(peak.v, unit)}
-          </text>
+          </MarkLabel>
         </g>
       ) : null}
       {last && last !== peak ? (
         <>
           <circle cx={x(last.i)} cy={y(last.v)} r={3.5} fill={color} />
-          <text data-mark x={x(last.i)} y={y(last.v) + endDy} textAnchor="end" fill={color} className="chart-label">
+          <MarkLabel x={x(last.i)} y={y(last.v) + endDy} fill={color} anchor="end">
             {`${s.label} ${formatValue(last.v, unit)}`}
-          </text>
+          </MarkLabel>
         </>
       ) : null}
     </g>

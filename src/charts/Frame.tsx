@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { ChartSpec } from "../contract/chart";
 import { ditherCells } from "../design/dither";
+import { colors } from "../design/tokens";
 import { defaultWidth, formatValue, geometry, yScale, type Geometry } from "./scale";
 
 /** A stable, URL-safe id for this chart's pattern. */
@@ -16,6 +17,38 @@ export function DitherPattern({ id, color, level = 0.5 }: { id: string; color: s
         <rect key={`${c.x}-${c.y}`} x={c.x * 2} y={c.y * 2} width={2} height={2} fill={color} />
       ))}
     </pattern>
+  );
+}
+
+/**
+ * A value label on a mark, on an opaque surface-coloured backing, so it keeps
+ * its contrast where it sits over the dither texture or a line.
+ */
+export function MarkLabel({
+  x,
+  y,
+  fill,
+  anchor = "middle",
+  sub = false,
+  children,
+}: {
+  x: number;
+  y: number;
+  fill: string;
+  anchor?: "start" | "middle" | "end";
+  sub?: boolean;
+  children: string;
+}) {
+  // 12px bold text: about 7px a character, plus 4px padding on each side.
+  const width = children.length * 7 + 8;
+  const left = anchor === "start" ? x - 4 : anchor === "end" ? x - width + 4 : x - width / 2;
+  return (
+    <>
+      <rect x={left} y={y - 12} width={width} height={16} rx={3} fill={colors.surface} />
+      <text data-mark x={x} y={y} textAnchor={anchor} fill={fill} className={sub ? "chart-label chart-label-sub" : "chart-label"}>
+        {children}
+      </text>
+    </>
   );
 }
 

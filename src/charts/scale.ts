@@ -31,20 +31,33 @@ export function seriesValues(spec: ChartSpec, column: number): (number | null)[]
   });
 }
 
-/** The y domain: the spec's, or the data's range (from zero for bars), padded. */
+/**
+ * The y domain: the spec's, or the data's range, padded. Bars always include
+ * zero (a spec's own domain is widened to it), so every bar grows from a zero
+ * baseline and its length stays proportional to its value, even when every
+ * value is negative.
+ */
 export function yDomain(spec: ChartSpec): [number, number] {
-  if (spec.axes.y.domain) return [spec.axes.y.domain[0], spec.axes.y.domain[1]];
+  const given = spec.axes.y.domain;
+  if (given) return spec.kind === "bar" ? [Math.min(0, given[0]), Math.max(0, given[1])] : [given[0], given[1]];
   const values = spec.series.flatMap((s) => seriesValues(spec, s.column)).filter((v): v is number => v !== null);
   if (values.length === 0) return [0, 1];
   let lo = Math.min(...values);
   let hi = Math.max(...values);
-  if (spec.kind === "bar") lo = Math.min(0, lo);
+  if (spec.kind === "bar") {
+    lo = Math.min(0, lo);
+    hi = Math.max(0, hi);
+    if (lo === hi) hi = 1;
+    const pad = (hi - lo) * 0.1;
+    // Pad only away from zero, to leave room for the value labels.
+    return [lo < 0 ? lo - pad : 0, hi > 0 ? hi + pad : 0];
+  }
   if (lo === hi) {
     lo -= 1;
     hi += 1;
   }
   const pad = (hi - lo) * 0.1;
-  return [spec.kind === "bar" && lo === 0 ? 0 : lo - pad, hi + pad];
+  return [lo - pad, hi + pad];
 }
 
 export function yScale(spec: ChartSpec, g: Geometry): (v: number) => number {

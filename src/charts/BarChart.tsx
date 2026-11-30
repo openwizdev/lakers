@@ -41,14 +41,17 @@ function Bars({ spec, g, pattern }: { spec: ChartSpec; g: Geometry; pattern: str
           if (v === null) return null;
           const left = center(i) - (barW * k) / 2 + si * barW;
           const top = Math.min(y(v), base);
+          const height = Math.abs(base - y(v));
+          // A value label sits beyond the bar's end: above it, or below a negative bar.
+          const labelY = v < 0 ? top + height + 14 : top - 6;
           return (
             <g key={`${s.column}-${i}`}>
-              <rect x={left} y={top} width={barW - 2} height={Math.abs(base - y(v))} fill={`url(#${pattern}-${si})`} />
-              <rect x={left} y={top} width={barW - 2} height={2} fill={color} />
+              <rect x={left} y={top} width={barW - 2} height={height} fill={`url(#${pattern}-${si})`} />
+              <rect x={left} y={v < 0 ? top + height - 2 : top} width={barW - 2} height={2} fill={color} />
               <text
                 data-mark
                 x={left + (barW - 2) / 2}
-                y={top - 6}
+                y={labelY}
                 textAnchor="middle"
                 fill={k > 1 ? color : "var(--text)"}
                 className="chart-label"
