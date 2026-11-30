@@ -113,6 +113,14 @@ describe("review fixes", () => {
     expect(heights[0]! / heights[1]!).toBeCloseTo(5, 5);
   });
 
+  it("R1: a bar spec's own domain that leaves out zero still grows bars from zero", () => {
+    const narrow: ChartSpec = { ...bar, axes: { ...bar.axes, y: { ...bar.axes.y, domain: [30, 50] } } };
+    const heights = [...figure(narrow).querySelectorAll('rect[fill^="url("]')].map((r) =>
+      Number(r.getAttribute("height")),
+    );
+    expect(heights[3]! / heights[2]!).toBeCloseTo(41 / 34, 5);
+  });
+
   it.each([line, area])("R2: $kind labels on the plot sit on an opaque backing that passes 4.5:1", (spec) => {
     const labels = [...figure(spec).querySelectorAll("svg text[data-mark]")];
     expect(labels.length).toBeGreaterThan(0);

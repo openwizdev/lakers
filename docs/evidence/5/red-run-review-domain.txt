@@ -1,0 +1,4 @@
+     × R1: a bar spec's own domain that leaves out zero still grows bars from zero 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2.750000000000001 to be close to 1.2058823529411764, received difference is 1.5441176470588245, but expected 0.000005
+      Tests  1 failed | 15 passed (16)
