@@ -1,0 +1,88 @@
+/* The box score panel: slides up under the score. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .box {
+    animation: box-rise 0.32s ease-out both;
+  }
+}
+
+@keyframes box-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.box-scroll {
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--s4));
+  padding: 0 var(--s4);
+  -webkit-overflow-scrolling: touch;
+}
+
+.box-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.box-table th,
+.box-table td {
+  padding: var(--s2) var(--s2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.box-table thead th {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.box-table tbody tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.box-table .box-player {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  max-width: 148px;
+  text-align: left;
+  background: rgb(30, 26, 40);
+}
+
+.box-player-in {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.box-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.box-bench th.box-player {
+  font-weight: 600;
+}
+
+.box-table .box-pts {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.box-key {
+  margin: var(--s2) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .box-table .box-player {
+    max-width: 220px;
+  }
+}

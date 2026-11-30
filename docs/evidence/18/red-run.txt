@@ -1,0 +1,38 @@
+     × scores a full line 6ms
+     × scores points only 1ms
+     × scores an observed zero 1ms
+     × scores no stats at all 2ms
+     × shows the Lakers first and switches teams with the toggle 124ms
+     × keeps long names whole for reading and shows missing stats as a dash 4ms
+     × says when there is no box score yet 4ms
+     × shows a game in progress: big scores, period, clock, quarters and freshness 1024ms
+     × lists plays newest first and highlights scoring plays 1007ms
+     × shows the last result and the next game when no game is on 1004ms
+     × keeps a long feed short until asked for all of it 1004ms
+     × notes a source disagreement with both values 1005ms
+     × shows no disagreement note when the sources agree 1007ms
+     × renders missing, zero and sparse games without broken text 1008ms
+     × renders registered panels in order, under the score 1006ms
+     × registers the box score panel and the Live screen at the root path 9ms
+     × updates as the game advances 99ms
+     × says when the data can't load 1010ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+TestingLibraryElementError: Unable to find an element by: [data-testid="live-ready"]
+AssertionError: expected [] to include 'boxscore'
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Scoreboard"
+TestingLibraryElementError: Unable to find an element with the text: /Couldn't load the game: synthetic outage/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+AssertionError: expected NaN to be close to 18.1, received difference is NaN, but expected 0.000005
+AssertionError: expected NaN to be close to 18, received difference is NaN, but expected 0.000005
+AssertionError: expected NaN to be close to +0, received difference is NaN, but expected 0.000005
+AssertionError: expected NaN to be null
+TestingLibraryElementError: Unable to find an accessible element with the role "tab" and name "LAL"
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "Box score"
+TestingLibraryElementError: Unable to find an element with the text: No box score yet.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+      Tests  18 failed | 1 passed (19)
