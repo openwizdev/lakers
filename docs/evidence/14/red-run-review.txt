@@ -1,0 +1,759 @@
+ RUN  v5.1.2 .
+ ❯ src/model/lineups/lineups.test.ts (14 tests | 6 failed) 9ms
+   ❯ review fixes (6)
+     × R1: a started game with no plays has no lineups, not a full-game starting five 3ms
+     × R2: split substitutions at one stoppage pair up, in either order and however many 1ms
+     × R2: an in-only event before its out-only partner still pairs 0ms
+     × R2: an out with no in by the next stoppage leaves the lineups unknown, never credited to the wrong five 1ms
+     × R2: a player out who isn't on the floor leaves the lineups unknown, never credited to the wrong five 0ms
+     × R2: a player in who is already on leaves the lineups unknown, never credited to the wrong five 0ms
+ ❯ src/screens/lineups/lineups.test.tsx (9 tests | 4 failed) 80ms
+   ❯ Lineup lab (9)
+     × R1: with no play-by-play it shows no lineups and no pick 6ms
+     × R2: a substitution split into out and in records keeps both lineups 4ms
+     × R3: shows when the sources disagree, with lineups 6ms
+     × R3: shows when the sources disagree, without lineup data 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > R1: with no play-by-play it shows no lineups and no pick
+AssertionError: expected <h2 class="card-title"></h2> to be null
+- Expected:
+null
++ Received:
+<h2
+  class="card-title"
+>
+  Who should close
+</h2>
+ ❯ src/screens/lineups/lineups.test.tsx:74:73
+     72|   it("R1: with no play-by-play it shows no lineups and no pick", () =>…
+     73|     render(<LineupsView game={{ ...base, plays: [] }} />);
+     74|     expect(screen.queryByRole("heading", { name: "Who should close" })…
+       |                                                                         ^
+     75|     expect(screen.getByText(/play-by-play/i)).toBeTruthy();
+     76|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > R2: a substitution split into out and in records keeps both lineups
+AssertionError: expected [ false, true ] to deeply equal [ true, true ]
+- Expected
++ Received
+  [
+-   true,
++   false,
+    true,
+  ]
+ ❯ src/screens/lineups/lineups.test.tsx:85:68
+     83|     render(<LineupsView game={split} />);
+     84|     const [first, second] = rows("By minutes");
+     85|     expect([first, second].map((r) => r?.match(/24:00/) !== null)).toE…
+       |                                                                    ^
+     86|     expect(second).toContain("Bell");
+     87|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > R3: shows when the sources disagree, with lineups
+TestingLibraryElementError: Unable to find an element with the text: /sources disagree/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="lineups"
+    >
+      <div
+        class="lineups-head"
+      >
+        <h1
+          class="lineups-title"
+        >
+          Lineup lab
+        </h1>
+        <p
+          class="lineups-sub"
+        >
+          LAL
+           vs 
+          BCC
+           · 
+          Final
+           · 
+          Updated 
+          8:30 PM
+        </p>
+      </div>
+      <div
+        class="lineups-wide"
+      >
+        <section
+          class="card"
+          data-dither="true"
+          data-layer="base"
+          style="background-image: linear-gradient(rgba(21, 18, 29, 0.55), rgb(21, 18, 29) 70%), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237A3FB8%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E\");"
+        >
+          <header
+            class="card-head"
+          >
+            <h2
+              class="card-title"
+            >
+              Who should close
+            </h2>
+            <span
+              class="card-meta"
+            >
+              <span
+                class="chip"
+                data-tone="gold"
+              >
+                Pick
+              </span>
+            </span>
+          </header>
+          <div
+            class="lineups-pick"
+          >
+            <div
+              class="bn"
+              data-size="big"
+              data-tone="gold"
+            >
+              <span
+                class="bn-value"
+              >
+                +400.0
+              </span>
+              <span
+                class="bn-label"
+              >
+                Net rating
+              </span>
+            </div>
+            <div>
+              <p
+                class="lineups-five"
+              >
+                Reed · Vale · Mills · Brooks · Montgomery-Wellington
+              </p>
+              <p
+                class="lineups-reason"
+              >
+                Best of the lineups with 5+ min together: +400.0 net rating over 24 min.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <header
+          class="card-head"
+        >
+          <h2
+            class="card-title"
+          >
+            Lineups
+          </h2>
+          <span
+            class="card-meta"
+          >
+            2 lineups
+          </span>
+        </header>
+        <div
+          class="tabs"
+        >
+          <div
+            aria-label="Sort lineups"
+            class="tabs-list"
+            role="tablist"
+          >
+            <button
+              aria-controls="_r_f_-panel"
+              aria-selected="true"
+              class="tabs-tab"
+              id="_r_f_-tab-minutes"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              By minutes
+            </button>
+            <button
+              aria-controls="_r_f_-panel"
+              aria-selected="false"
+              class="tabs-tab"
+              id="_r_f_-tab-net"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              By net rating
+            </button>
+          </div>
+          <div
+            aria-labelledby="_r_f_-tab-minutes"
+            class="tabs-panel"
+            id="_r_f_-panel"
+            role="tabpanel"
+          >
+            <ol
+              aria-label="Lineups"
+              class="lineups-rows"
+            >
+              <li
+                class="lineups-row"
+              >
+                <span
+                  class="lineups-tag"
+                >
+                  L1
+                </span>
+                <div>
+                  <p
+                    class="lineups-five"
+                  >
+                    Reed · Vale · Mills · Brooks · Montgomery-Wellington
+                  </p>
+                  <div
+                    class="lineups-stats"
+                  >
+                    <span
+                      class="lineups-stat"
+                    >
+                      <b>
+                        24:00
+                      </b>
+                      <span>
+                        Minutes
+                      </span>
+                    </span>
+                    <span
+                      class="lineups-stat"
+                    >
+                      <b
+                        data-tone="good"
+                      >
+                        +2
+                      </b>
+                      <span>
+                        Plus-minus
+                      </span>
+                    </span>
+                    <span
+                      class="lineups-stat"
+                    >
+                      <b
+                        data-tone="good"
+                      >
+                        +400.0
+                      </b>
+                      <span>
+                        Net rating
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </li>
+              <li
+                class="lineups-row"
+              >
+                <span
+                  class="lineups-tag"
+                >
+                  L2
+                </span>
+                <div>
+                  <p
+                    class="lineups-five"
+                  >
+                    Reed · Vale · Mills · Brooks · Bell
+                  </p>
+                  <div
+                    class="lineups-stats"
+                  >
+                    <span
+                      class="lineups-stat"
+                    >
+                      <b>
+                        24:00
+                      </b>
+                      <span>
+                        Minutes
+                      </span>
+                    </span>
+                    <span
+                      class="lineups-stat"
+                    >
+                      <b
+                        data-tone="bad"
+                      >
+                        −3
+                      </b>
+                      <span>
+                        Plus-minus
+                      </span>
+                    </span>
+                    <span
+                      class="lineups-stat"
+                    >
+                      <b
+                        data-tone="bad"
+                      >
+                        −600.0
+                      </b>
+                      <span>
+                        Net rating
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <figure
+          aria-labelledby="dither-_r_h_-title"
+          class="chart"
+          data-kind="bar"
+        >
+          <figcaption
+            class="chart-title"
+            id="dither-_r_h_-title"
+          >
+            Plus-minus by lineup
+          </figcaption>
+          <div
+            class="chart-box"
+          >
+            <svg
+              aria-label="Plus-minus by lineup"
+              class="chart-svg"
+              role="img"
+              viewBox="0 0 358 170"
+              width="100%"
+            >
+              <defs>
+                <pattern
+                  height="8"
+                  id="dither-_r_g_-0"
+                  patternUnits="userSpaceOnUse"
+                  width="8"
+                >
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="0"
+                    y="0"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="4"
+                    y="0"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="2"
+                    y="2"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="6"
+                    y="2"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="0"
+                    y="4"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="4"
+                    y="4"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="2"
+                    y="6"
+                  />
+                  <rect
+                    fill="#7A3FB8"
+                    height="2"
+                    width="2"
+                    x="6"
+                    y="6"
+                  />
+                </pattern>
+              </defs>
+              <g
+                class="chart-ref"
+              />
+              <g>
+                <rect
+                  fill="url(#dither-_r_g_-0)"
+                  height="39.333333333333314"
+                  width="62"
+                  x="55"
+                  y="35.83333333333334"
+                />
+                <rect
+                  fill="#FDB927"
+                  height="2"
+                  width="62"
+                  x="55"
+                  y="35.83333333333334"
+                />
+                <text
+                  class="chart-label"
+                  data-mark="true"
+                  fill="var(--text)"
+                  text-anchor="middle"
+                  x="86"
+                  y="29.833333333333343"
+                >
+                  2
+                </text>
+              </g>
+              <g>
+                <rect
+                  fill="url(#dither-_r_g_-0)"
+                  height="59"
+                  width="62"
+                  x="209"
+                  y="75.16666666666666"
+                />
+                <rect
+                  fill="#FDB927"
+                  height="2"
+                  width="62"
+                  x="209"
+                  y="132.16666666666666"
+                />
+                <rect
+                  fill="#15121D"
+                  height="16"
+                  rx="3"
+                  width="22"
+                  x="229"
+                  y="116.16666666666666"
+                />
+                <text
+                  class="chart-label"
+                  data-mark="true"
+                  fill="#F4F1FA"
+                  text-anchor="middle"
+                  x="240"
+                  y="128.16666666666666"
+                >
+                  -3
+                </text>
+              </g>
+              <g
+                class="chart-axis"
+              >
+                <text
+                  text-anchor="middle"
+                  x="87"
+                  y="162"
+                >
+                  L1
+                </text>
+                <text
+                  text-anchor="middle"
+                  x="241"
+                  y="162"
+                >
+                  L2
+                </text>
+              </g>
+            </svg>
+          </div>
+          <table
+            class="vh"
+          >
+            <caption>
+              Plus-minus by lineup
+            </caption>
+            <thead>
+              <tr>
+                <th
+                  scope="col"
+                >
+                  Lineup
+                </th>
+                <th
+                  scope="col"
+                >
+                  Plus-minus
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  L1
+                </td>
+                <td>
+                  2
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  L2
+                </td>
+                <td>
+                  -3
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/screens/lineups/lineups.test.tsx:94:25
+     92|   ])("R3: shows when the sources disagree, %s", (_, game) => {
+     93|     render(<LineupsView game={{ ...game, sources: fixtures.disagreemen…
+     94|     const note = screen.getByText(/sources disagree/i);
+       |                         ^
+     95|     expect(note.textContent).toMatch(/home score.*clock.*Fixture A/);
+     96|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+ FAIL  src/screens/lineups/lineups.test.tsx > Lineup lab > R3: shows when the sources disagree, without lineup data
+TestingLibraryElementError: Unable to find an element with the text: /sources disagree/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="lineups"
+    >
+      <div
+        class="lineups-head"
+      >
+        <h1
+          class="lineups-title"
+        >
+          Lineup lab
+        </h1>
+        <p
+          class="lineups-sub"
+        >
+          LAL
+           vs 
+          BCC
+           · 
+          Final
+           · 
+          Updated 
+          8:30 PM
+        </p>
+      </div>
+      <section
+        class="card"
+        data-layer="base"
+      >
+        <header
+          class="card-head"
+        >
+          <h2
+            class="card-title"
+          >
+            Lineups
+          </h2>
+        </header>
+        <p
+          class="lineups-empty"
+        >
+          No lineup data for this game yet: it needs the starting five and the substitutions.
+        </p>
+      </section>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/screens/lineups/lineups.test.tsx:94:25
+     92|   ])("R3: shows when the sources disagree, %s", (_, game) => {
+     93|     render(<LineupsView game={{ ...game, sources: fixtures.disagreemen…
+     94|     const note = screen.getByText(/sources disagree/i);
+       |                         ^
+     95|     expect(note.textContent).toMatch(/home score.*clock.*Fixture A/);
+     96|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+ FAIL  src/model/lineups/lineups.test.ts > review fixes > R1: a started game with no plays has no lineups, not a full-game starting five
+AssertionError: expected { …(2) } to deeply equal { stints: [], problem: 'no-plays' }
+- Expected
++ Received
+  {
+-   "problem": "no-plays",
+-   "stints": [],
++   "problem": null,
++   "stints": [
++     {
++       "endsAt": 2880,
++       "playerIds": [
++         "h1",
++         "h2",
++         "h3",
++         "h4",
++         "h5",
++       ],
++       "pointsAgainst": 0,
++       "pointsFor": 0,
++       "possessionsAgainst": null,
++       "possessionsFor": null,
++       "startsAt": 0,
++       "team": "home",
++     },
++   ],
+  }
+ ❯ src/model/lineups/lineups.test.ts:58:73
+     56| describe("review fixes", () => {
+     57|   it("R1: a started game with no plays has no lineups, not a full-game…
+     58|     expect(gameStints({ ...fixtures.lineups.game, plays: [] }, "home")…
+       |                                                                         ^
+     59|   });
+     60|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+ FAIL  src/model/lineups/lineups.test.ts > review fixes > R2: split substitutions at one stoppage pair up, in either order and however many
+AssertionError: expected [ [ +0, 720, 'p1 p2 p3 p4 p5', -1 ] ] to deeply equal [ …(2) ]
+- Expected
++ Received
+  [
+    [
+      0,
+-     220,
++     720,
+      "p1 p2 p3 p4 p5",
+-     2,
+-   ],
+-   [
+-     220,
+-     720,
+-     "p1 p2 p3 p6 p7",
+-     -3,
++     -1,
+    ],
+  ]
+ ❯ src/model/lineups/lineups.test.ts:67:109
+     65|     const { stints, problem } = reconstruct({ side: "home", starters, …
+     66|     expect(problem).toBeNull();
+     67|     expect(stints.map((s) => [s.startsAt, s.endsAt, s.playerIds.join("…
+       |                                                                                                             ^
+     68|       [0, 220, "p1 p2 p3 p4 p5", 2],
+     69|       [220, 720, "p1 p2 p3 p6 p7", -3],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+ FAIL  src/model/lineups/lineups.test.ts > review fixes > R2: an in-only event before its out-only partner still pairs
+AssertionError: expected [ 'p1 p2 p3 p4 p5' ] to deeply equal [ 'p1 p2 p3 p4 p5', 'p1 p2 p3 p4 p6' ]
+- Expected
++ Received
+  [
+    "p1 p2 p3 p4 p5",
+-   "p1 p2 p3 p4 p6",
+  ]
+ ❯ src/model/lineups/lineups.test.ts:76:54
+     74|     const plays = [sub("home", "p6", null, 500), sub("home", null, "p5…
+     75|     const { stints } = reconstruct({ side: "home", starters, plays, en…
+     76|     expect(stints.map((s) => s.playerIds.join(" "))).toEqual(["p1 p2 p…
+       |                                                      ^
+     77|   });
+     78|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+ FAIL  src/model/lineups/lineups.test.ts > review fixes > R2: an out with no in by the next stoppage leaves the lineups unknown, never credited to the wrong five
+AssertionError: expected { …(2) } to deeply equal { stints: [], …(1) }
+- Expected
++ Received
+  {
+-   "problem": "unpaired-substitution",
+-   "stints": [],
++   "problem": null,
++   "stints": [
++     {
++       "endsAt": 720,
++       "playerIds": [
++         "p1",
++         "p2",
++         "p3",
++         "p4",
++         "p5",
++       ],
++       "pointsAgainst": 3,
++       "pointsFor": 0,
++       "possessionsAgainst": 1,
++       "possessionsFor": 0,
++       "startsAt": 0,
++       "team": "home",
++     },
++   ],
+  }
+ ❯ src/model/lineups/lineups.test.ts:84:73
+     82|     ["a player in who is already on", [sub("home", "p2", "p5", 500)]],
+     83|   ])("R2: %s leaves the lineups unknown, never credited to the wrong f…
+     84|     expect(reconstruct({ side: "home", starters, plays, endsAt: 720 })…
+       |                                                                         ^
+     85|   });
+     86| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+ FAIL  src/model/lineups/lineups.test.ts > review fixes > R2: a player out who isn't on the floor leaves the lineups unknown, never credited to the wrong five
+ FAIL  src/model/lineups/lineups.test.ts > review fixes > R2: a player in who is already on leaves the lineups unknown, never credited to the wrong five
+AssertionError: expected { …(2) } to deeply equal { stints: [], …(1) }
+- Expected
++ Received
+  {
+-   "problem": "unpaired-substitution",
+-   "stints": [],
++   "problem": null,
++   "stints": [
++     {
++       "endsAt": 720,
++       "playerIds": [
++         "p1",
++         "p2",
++         "p3",
++         "p4",
++         "p5",
++       ],
++       "pointsAgainst": 0,
++       "pointsFor": 0,
++       "possessionsAgainst": null,
++       "possessionsFor": null,
++       "startsAt": 0,
++       "team": "home",
++     },
++   ],
+  }
+ ❯ src/model/lineups/lineups.test.ts:84:73
+     82|     ["a player in who is already on", [sub("home", "p2", "p5", 500)]],
+     83|   ])("R2: %s leaves the lineups unknown, never credited to the wrong f…
+     84|     expect(reconstruct({ side: "home", starters, plays, endsAt: 720 })…
+       |                                                                         ^
+     85|   });
+     86| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+ Test Files  2 failed (2)
+      Tests  10 failed | 13 passed (23)
+   Start at  10:31:40
+   Duration  599ms (environment 72%, import 12%, tests 10%, transform 5%)

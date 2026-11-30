@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import type { ChartSpec } from "../contract/chart";
 import { Chart, chartPalette } from "./index";
@@ -119,6 +119,30 @@ describe("review fixes", () => {
       Number(r.getAttribute("height")),
     );
     expect(heights[3]! / heights[2]!).toBeCloseTo(41 / 34, 5);
+  });
+
+  it("#41: at 390 px a negative bar's value label stays in the plot, clear of its category label", () => {
+    // A 390 px phone: 16 px page gutters and 16 px card padding leave 326 px.
+    const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(326);
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    const minus: ChartSpec = {
+      ...bar,
+      title: "Plus-minus by lineup",
+      axes: { x: { label: "Lineup" }, y: { label: "+/-" } },
+      table: { columns: ["Lineup", "+/-"], rows: [["L1", 2], ["L2", -3]] },
+    };
+    const fig = figure(minus);
+    width.mockRestore();
+    vi.unstubAllGlobals();
+    expect(fig.querySelector("svg")?.getAttribute("viewBox")).toMatch(/^0 0 326 \d+$/);
+    const value = [...fig.querySelectorAll("svg text[data-mark]")].find((t) => t.textContent === "-3")!;
+    const category = [...fig.querySelectorAll(".chart-axis text")].find((t) => t.textContent === "L2")!;
+    const valueBottom = Number(value.getAttribute("y")) + 4;
+    const categoryTop = Number(category.getAttribute("y")) - 12;
+    expect(valueBottom).toBeLessThanOrEqual(categoryTop - 4);
+    const backing = value.previousElementSibling;
+    expect(backing?.tagName.toLowerCase()).toBe("rect");
+    expect(contrastRatio(value.getAttribute("fill")!, backing!.getAttribute("fill")!)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each([line, area])("R2: $kind labels on the plot sit on an opaque backing that passes 4.5:1", (spec) => {
