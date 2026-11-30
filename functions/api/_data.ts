@@ -66,7 +66,7 @@ export function dataRoute(route: ApiRoute, hasId = false): PagesFunction {
     const origin = new URL(request.url).origin;
     const cache = typeof caches === "undefined" ? undefined : caches.default;
     const espn = cacheSource(createEspnSource(), cache, origin);
-    const nba = cacheSource(createNbaSource(espn), cache, origin);
+    const nba = cacheSource(createNbaSource(espn, undefined, { cache, origin }), cache, origin);
     try {
       const id = hasId && typeof params.id === "string" ? params.id : undefined;
       return await handleData(route, id, [espn, nba], nbaDate(new Date()));

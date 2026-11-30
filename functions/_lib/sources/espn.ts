@@ -69,7 +69,8 @@ export async function readJson(fetcher: Fetcher, url: string) {
   if (response.status === 404) return { payload: {}, updatedAt: new Date().toISOString() };
   if (!response.ok) throw new Error("Data provider request failed");
   const body: unknown = await response.json();
-  return { payload: fields(body), updatedAt: iso(response.headers.get("date")) ?? new Date().toISOString() };
+  return { payload: fields(body),
+    updatedAt: iso(response.headers.get("last-modified")) ?? iso(response.headers.get("date")) ?? new Date().toISOString() };
 }
 
 export function available<Data>(data: Data, updatedAt: string): SourceResult<Data> {
@@ -127,7 +128,7 @@ function gameState(event: Fields): GameState | null {
 const forLakers = (game: GameState) => game.home.id === lakers.id || game.away.id === lakers.id;
 
 function games(value: unknown) {
-  return rows(value).map(gameState).filter((game) => game !== null && forLakers(game))
+  return rows(value).map(gameState).filter((game) => game !== null).filter(forLakers)
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 }
 
@@ -273,6 +274,7 @@ function injuries(payload: Fields): InjuryReport[] {
 export function createEspnSource(fetcher: Fetcher = (url, init) => fetch(url, init)): Source {
   const read = (url: string) => readJson(fetcher, url);
   const schedule = () => read(`${site}/teams/13/schedule`);
+  const roster = () => read(`${site}/teams/13/roster`);
   const summary = (id: string) => read(`${site}/summary?event=${encodeURIComponent(id)}`);
   return {
     name: "ESPN",
@@ -305,8 +307,8 @@ export function createEspnSource(fetcher: Fetcher = (url, init) => fetch(url, in
       return available(plays, updatedAt);
     },
     async season() {
-      const [{ payload, updatedAt }, table, roster] = await Promise.all([
-        schedule(), read(standingsUrl).catch(() => null), read(`${site}/teams/13/roster`).catch(() => null),
+      const [{ payload, updatedAt }, table, rosterResult] = await Promise.all([
+        schedule(), read(standingsUrl).catch(() => null), roster().catch(() => null),
       ]);
       const club = team(payload.team);
       if (!club) return notAvailable;
@@ -315,12 +317,14 @@ export function createEspnSource(fetcher: Fetcher = (url, init) => fetch(url, in
       return available({ team: club,
         record: record(fields(payload.team).recordSummary) ?? (current ? { wins: current.wins, losses: current.losses } : null),
         ...conference, schedule: games(payload.events), trends: [],
-        roster: rows(roster?.payload.athletes).map(player).filter((item) => item !== null),
+        roster: rows(rosterResult?.payload.athletes).map(player).filter((item) => item !== null),
       }, updatedAt);
     },
     async playerLog(id) {
       const { payload, updatedAt } = await read(`${logUrl}/${encodeURIComponent(id)}/gamelog`);
-      const athlete = player(payload.athlete);
+      if (!Array.isArray(payload.seasonTypes)) return notAvailable;
+      const athlete = player(payload.athlete) ?? rows((await roster()).payload.athletes)
+        .map(player).find((entry) => entry?.id === id);
       return athlete ? available({ player: athlete, games: playerGames(payload) }, updatedAt) : notAvailable;
     },
     async injuries() {

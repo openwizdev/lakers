@@ -2,7 +2,7 @@ import { apiRoutes, type ApiRoute } from "../../src/contract/routes";
 import type { Source, SourceResult } from "../../src/contract/source";
 import type { GameState } from "../../src/contract/types";
 
-type EdgeCache = {
+export type EdgeCache = {
   match(key: string): Promise<Response | undefined>;
   put(key: string, response: Response): Promise<void>;
 };

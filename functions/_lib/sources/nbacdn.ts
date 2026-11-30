@@ -1,5 +1,6 @@
+import { cacheControl, type EdgeCache } from "../cache";
 import { notAvailable, type Source } from "../../../src/contract/source";
-import type { BoxScore, BoxScoreRow, GameDetail, GameState, GameStatus, Play, Player, PlayerStats, Side } from "../../../src/contract/types";
+import type { BoxScore, BoxScoreRow, GameDetail, GameState, GameStatus, Play, Player, PlayerStats, Scoreboard, Side } from "../../../src/contract/types";
 import { available, count, fields, iso, nbaDate, number, readJson, rows, score, shooting, type Fetcher } from "./espn";
 
 const cdn = "https://cdn.nba.com/static/json/liveData";
@@ -125,7 +126,27 @@ function plays(raw: ReturnType<typeof fields>, actions: ReturnType<typeof rows>,
   return result;
 }
 
-export function createNbaSource(primary: Source, fetcher: Fetcher = (url, init) => fetch(url, init)): Source {
+export function createNbaSource(
+  primary: Source,
+  fetcher: Fetcher = (url, init) => fetch(url, init),
+  identities?: { cache: EdgeCache | undefined; origin: string },
+): Source {
+  // Game identity is stable for the day and outlives the short score cache.
+  // A saved ESPN reading is used for identity only, never for the NBA score.
+  async function identity<Data>(kind: "scoreboard" | "game", key: string, fresh: Data | null): Promise<Data | null> {
+    if (!identities?.cache) return fresh;
+    const url = new URL(`/_data-cache/v1/nba-identity/${kind}/${encodeURIComponent(key)}`, identities.origin).toString();
+    try {
+      if (fresh) {
+        await identities.cache.put(url, Response.json(fresh, { headers: { "Cache-Control": cacheControl(86_400) } }));
+        return fresh;
+      }
+      const cached = await identities.cache.match(url);
+      return cached ? await cached.json<Data>() : null;
+    } catch {
+      return fresh;
+    }
+  }
   const read = (path: string) => readJson(fetcher, `${cdn}/${path}.json`);
   async function board() {
     const { payload, updatedAt } = await read("scoreboard/todaysScoreboard_00");
@@ -134,8 +155,8 @@ export function createNbaSource(primary: Source, fetcher: Fetcher = (url, init) 
     return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
       ? { date, games: rows(scoreboard.games), updatedAt } : null;
   }
-  function match(board: NonNullable<Awaited<ReturnType<typeof board>>>, state: GameState) {
-    const matching = board.games.filter((game) => {
+  function match(games: ReturnType<typeof rows>, state: GameState) {
+    const matching = games.filter((game) => {
       const start = iso(game.gameTimeUTC);
       return start && nbaDate(start) === nbaDate(state.startsAt) && teamMatches(game, state);
     });
@@ -144,17 +165,21 @@ export function createNbaSource(primary: Source, fetcher: Fetcher = (url, init) 
   async function detail(id: string) {
     const [nba, espn] = await Promise.all([board(), primary.game(id).catch(() => notAvailable)]);
     if (!nba) return null;
-    const fromGame = espn.kind === "available" ? espn.data.game : null;
-    const espnBoard = fromGame ? null : await primary.scoreboard(nba.date);
-    const canonical = fromGame ?? (espnBoard?.kind === "available" ? espnBoard.data.game : null);
+    const espnDetail = espn.kind === "available" && espn.data.game.id === id ? espn.data : null;
+    const espnBoard = espnDetail ? null : await primary.scoreboard(nba.date).catch(() => notAvailable);
+    const fromBoard = espnBoard?.kind === "available" && espnBoard.data.game?.id === id
+      ? { game: espnBoard.data.game, boxScore: null } : null;
+    const saved = await identity<GameDetail>("game", id, espnDetail ?? fromBoard);
+    const lastBoard = saved ? null : await identity<Scoreboard>("scoreboard", nba.date, null);
+    const canonical = saved?.game ?? lastBoard?.game;
     if (!canonical || canonical.id !== id) return null;
-    const nbaId = match(nba, canonical)?.gameId;
+    const nbaId = match(nba.games, canonical)?.gameId;
     if (typeof nbaId !== "string" || !/^\d+$/.test(nbaId)) return null;
     const { payload, updatedAt } = await read(`boxscore/boxscore_${nbaId}`);
     const raw = fields(payload.game);
     const game = gameState(raw, canonical);
     if (!game || raw.gameId !== nbaId) return null;
-    const { box, players } = boxScore(raw, espn.kind === "available" ? espn.data.boxScore : null);
+    const { box, players } = boxScore(raw, saved?.boxScore ?? null);
     return { nbaId, raw, game, box, players, updatedAt };
   }
   return {
@@ -162,11 +187,12 @@ export function createNbaSource(primary: Source, fetcher: Fetcher = (url, init) 
     async scoreboard(date) {
       const nba = await board();
       if (!nba || date !== nba.date) return notAvailable;
-      const canonical = await primary.scoreboard(date);
-      if (canonical.kind !== "available" || !canonical.data.game) return notAvailable;
-      const raw = match(nba, canonical.data.game);
-      const game = raw && gameState(raw, canonical.data.game);
-      return game ? available({ ...canonical.data, game }, nba.updatedAt) : notAvailable;
+      const espn = await primary.scoreboard(date).catch(() => notAvailable);
+      const canonical = await identity<Scoreboard>("scoreboard", date, espn.kind === "available" ? espn.data : null);
+      if (!canonical?.game) return notAvailable;
+      const raw = match(nba.games, canonical.game);
+      const game = raw && gameState(raw, canonical.game);
+      return game ? available({ ...canonical, game }, nba.updatedAt) : notAvailable;
     },
     async game(id) {
       const result = await detail(id);
