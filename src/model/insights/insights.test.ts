@@ -137,6 +137,16 @@ describe("team pace and defense by month", () => {
     expect(defenseTrend(eleventh).sentence).toContain("11th");
   });
 
+  it("says trends are not available when no month has numbers, instead of calling it a short sample", () => {
+    // The live season API sends `trends: []` (#36); a month with no pace or rank is the same.
+    for (const empty of [season([]), season([month("2026-11", {})])]) {
+      for (const insight of teamInsights(empty)) {
+        expect(insight).toMatchObject({ status: "unavailable" });
+        expect(insight.sentence).toBe("Monthly team trends are not available yet.");
+      }
+    }
+  });
+
   it("says one month is not enough", () => {
     const one = season([month("2026-11", { pace: 100, defensiveRank: 5 })]);
     expect(paceTrend(one)).toMatchObject({ status: "short", needed: 2 });

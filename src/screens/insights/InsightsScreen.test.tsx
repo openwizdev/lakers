@@ -45,9 +45,13 @@ describe("Insights screen", () => {
     expect((screen.getByRole("radio", { name: "25" }) as HTMLInputElement).checked).toBe(true);
   });
 
-  it("shows the not-enough-games state for a sparse season", async () => {
-    const root = await open("sparse");
-    expect(screen.getAllByText("Not enough games yet")).toHaveLength(2);
+  it("says team trends are not available when the season has none, never a short sample", async () => {
+    // The sparse fixture's season has `trends: []`, as the live season API does today (#36).
+    window.history.replaceState(null, "", "/insights?fixture=sparse");
+    const { container: root } = render(<InsightsScreen />);
+    expect(await screen.findByText("Team trends are not available yet")).toBeTruthy();
+    expect(screen.queryByText("Not enough games yet")).toBeNull();
+    expect(screen.queryByText(/pace/i)).toBeNull();
     expect(screen.getByText(/No players on the roster yet/)).toBeTruthy();
     for (const card of cards(root)) expect(within(card).getByText("Not advice")).toBeTruthy();
   });
