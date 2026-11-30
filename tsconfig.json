@@ -1,0 +1,26 @@
+{
+  // One strict program for the app (src/), the Pages Functions (functions/)
+  // and the build config. The DOM lib covers fetch, Request and Response;
+  // functions import Workers-only types explicitly, for example
+  //   import type { PagesFunction } from "@cloudflare/workers-types/index";
+  // because the package's global types clash with the DOM lib.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "functions", "vite.config.ts", "eslint.config.js"]
+}
