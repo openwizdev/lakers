@@ -1,0 +1,11 @@
+ FAIL  functions/_lib/sources/espn.test.ts > ESPN final score formats > uses value before displayValue and reads displayValue-only scores in the season schedule
+ FAIL  functions/_lib/sources/espn.test.ts > ESPN final score formats > keeps the final score on the last game shown on an off day
+ FAIL  functions/_lib/sources/espn.test.ts > ESPN final score formats > reads numeric and string totals and displayValue-only period scores, including zero
+ FAIL  functions/_lib/sources/nbacdn.test.ts > maps ESPN GS to NBA GSW without changing the public team code
+ FAIL  functions/_lib/sources/nbacdn.test.ts > maps ESPN NY to NBA NYK without changing the public team code
+ FAIL  functions/_lib/sources/nbacdn.test.ts > maps ESPN NO to NBA NOP without changing the public team code
+ FAIL  functions/_lib/sources/nbacdn.test.ts > maps ESPN SA to NBA SAS without changing the public team code
+ FAIL  functions/_lib/sources/nbacdn.test.ts > maps ESPN UTAH to NBA UTA without changing the public team code
+ FAIL  functions/_lib/sources/nbacdn.test.ts > maps ESPN WSH to NBA WAS without changing the public team code
+ Test Files  2 failed (2)
+      Tests  9 failed | 5 passed (14)

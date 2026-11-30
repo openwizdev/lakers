@@ -29,3 +29,27 @@ export const espnResponses = {
     athlete, status: "Day-To-Day", date, shortComment: "Synthetic injury",
   }] }] },
 };
+
+const finalStatus = { type: { state: "post", completed: true } };
+const finalTeam = { ...lakers, recordSummary: "8-5" };
+
+export const espnFinalResponses = {
+  scoreboard: { events: [] },
+  schedule: {
+    team: finalTeam,
+    events: [{ ...event, competitions: [{ date, status: finalStatus, competitors: [
+      { homeAway: "home", team: lakers, score: { value: 95.0, displayValue: "94" } },
+      { homeAway: "away", team: opponent, score: { displayValue: "103" } },
+    ] }] }],
+  },
+  summary: {
+    header: { id: event.id, competitions: [{ date, status: finalStatus, competitors: [
+      { homeAway: "home", team: lakers, score: 95, linescores: [
+        { displayValue: "16" }, { displayValue: "0" }, { displayValue: "37" }, { displayValue: "42" },
+      ] },
+      { homeAway: "away", team: opponent, score: "103", linescores: [
+        { displayValue: "28" }, { displayValue: "25" }, { displayValue: "25" }, { displayValue: "25" },
+      ] },
+    ] }] },
+  },
+};

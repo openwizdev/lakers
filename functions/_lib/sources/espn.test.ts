@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createEspnSource } from "./espn";
-import { espnResponses } from "./fixtures/espn/responses";
+import { espnFinalResponses, espnResponses } from "./fixtures/espn/responses";
 
 describe("ESPN source", () => {
   const source = createEspnSource(async (input) => {
@@ -52,4 +52,34 @@ it("gets last and next games from the schedule on an off day", async () => {
   expect(await source.scoreboard("2026-11-14")).toMatchObject({ data: {
     game: null, lastGame: { id: "1" }, nextGame: { id: "2" },
   } });
+});
+
+describe("ESPN final score formats", () => {
+  const source = createEspnSource(async (input) => {
+    const endpoint = new URL(String(input)).pathname.split("/").pop();
+    switch (endpoint) {
+      case "standings": return Response.json(espnResponses.standings);
+      case "roster": return Response.json(espnResponses.roster);
+      case "scoreboard":
+      case "schedule":
+      case "summary": return Response.json(espnFinalResponses[endpoint]);
+      default: throw new Error("Unexpected ESPN endpoint");
+    }
+  });
+  const final = { id: "101", status: "final", score: { home: 95, away: 103 } };
+
+  it("uses value before displayValue and reads displayValue-only scores in the season schedule", async () => {
+    expect(await source.season()).toMatchObject({ data: { schedule: [final] } });
+  });
+
+  it("keeps the final score on the last game shown on an off day", async () => {
+    expect(await source.scoreboard("2026-11-14")).toMatchObject({ data: { game: null, lastGame: final } });
+  });
+
+  it("reads numeric and string totals and displayValue-only period scores, including zero", async () => {
+    expect(await source.game("101")).toMatchObject({ data: { game: {
+      ...final,
+      periodScores: [{ home: 16, away: 28 }, { home: 0, away: 25 }, { home: 37, away: 25 }, { home: 42, away: 25 }],
+    } } });
+  });
 });

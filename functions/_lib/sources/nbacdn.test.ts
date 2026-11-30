@@ -46,3 +46,27 @@ it("uses the last known game identity to read a fresh NBA score when ESPN fails"
   expect(await nba.scoreboard("2026-11-13")).toMatchObject({ data: { game: { id: "101", score: { home: 72 } } } });
   expect(await nba.game("101")).toMatchObject({ data: { game: { id: "101", status: "final" } } });
 });
+
+it.each([
+  ["GS", "GSW"], ["NY", "NYK"], ["NO", "NOP"], ["SA", "SAS"], ["UTAH", "UTA"], ["WSH", "WAS"],
+])("maps ESPN %s to NBA %s without changing the public team code", async (espnCode, nbaCode) => {
+  const events = espnResponses.scoreboard.events.map((event) => ({
+    ...event,
+    competitions: event.competitions.map((game) => ({
+      ...game,
+      competitors: game.competitors.map((team) => team.homeAway === "away"
+        ? { ...team, team: { ...team.team, abbreviation: espnCode } } : team),
+    })),
+  }));
+  const espn = createEspnSource(async () => Response.json({ events }));
+  const { scoreboard } = nbaResponses.scoreboard;
+  const nba = createNbaSource(espn, async (input) => {
+    if (!String(input).endsWith("todaysScoreboard_00.json")) throw new Error("Unexpected NBA endpoint");
+    return Response.json({ scoreboard: { ...scoreboard, games: scoreboard.games.map((game) =>
+      game.awayTeam.teamTricode === "SYN" ? { ...game, awayTeam: { ...game.awayTeam, teamTricode: nbaCode } } : game,
+    ) } });
+  });
+  expect(await nba.scoreboard("2026-11-13")).toMatchObject({ data: { game: {
+    id: "101", away: { abbreviation: espnCode }, score: { home: 72, away: 69 },
+  } } });
+});
