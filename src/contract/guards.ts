@@ -175,7 +175,7 @@ export function isGameResponse(value: unknown): value is GameResponse {
 export function isSeasonResponse(value: unknown): value is SeasonResponse {
   return isRecord(value) && hasFreshness(value) && isTeam(value.team)
     && nullable(value.record, isTeamRecord) && nullable(value.conference, isText)
-    && list(value.standings, isStanding) && list(value.schedule, isSummary) && list(value.trends, isTrend);
+    && list(value.roster, isPlayer) && list(value.standings, isStanding) && list(value.schedule, isSummary) && list(value.trends, isTrend);
 }
 
 export function isPlayerLogResponse(value: unknown): value is PlayerLogResponse {
