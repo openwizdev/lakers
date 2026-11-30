@@ -1,5 +1,6 @@
 import type { ChartSpec } from "../contract/chart";
-import { DitherPattern, Frame, ReferenceLines, usePatternId } from "./Frame";
+import { colors } from "../design/tokens";
+import { DitherPattern, Frame, MarkLabel, ReferenceLines, usePatternId } from "./Frame";
 import { fillColor, seriesColor } from "./palette";
 import { formatValue, seriesValues, yDomain, yScale, type Geometry } from "./scale";
 
@@ -43,21 +44,26 @@ function Bars({ spec, g, pattern }: { spec: ChartSpec; g: Geometry; pattern: str
           const top = Math.min(y(v), base);
           const height = Math.abs(base - y(v));
           // A value label sits beyond the bar's end: above it, or below a negative bar.
-          const labelY = v < 0 ? top + height + 14 : top - 6;
+          // A negative bar that ends too near the plot's floor for its label keeps
+          // the label inside its end, on a backing, clear of the category labels.
+          const below = top + height + 14;
+          const inside = v < 0 && below + 4 > g.y1;
+          const labelY = v < 0 ? (inside ? top + height - 6 : below) : top - 6;
+          const text = k > 1 ? `${s.label} ${formatValue(v, unit)}` : formatValue(v, unit);
+          const labelX = left + (barW - 2) / 2;
           return (
             <g key={`${s.column}-${i}`}>
               <rect x={left} y={top} width={barW - 2} height={height} fill={`url(#${pattern}-${si})`} />
               <rect x={left} y={v < 0 ? top + height - 2 : top} width={barW - 2} height={2} fill={color} />
-              <text
-                data-mark
-                x={left + (barW - 2) / 2}
-                y={labelY}
-                textAnchor="middle"
-                fill={k > 1 ? color : "var(--text)"}
-                className="chart-label"
-              >
-                {k > 1 ? `${s.label} ${formatValue(v, unit)}` : formatValue(v, unit)}
-              </text>
+              {inside ? (
+                <MarkLabel x={labelX} y={labelY} fill={k > 1 ? color : colors.text}>
+                  {text}
+                </MarkLabel>
+              ) : (
+                <text data-mark x={labelX} y={labelY} textAnchor="middle" fill={k > 1 ? color : "var(--text)"} className="chart-label">
+                  {text}
+                </text>
+              )}
             </g>
           );
         });

@@ -24,8 +24,9 @@ const lateChange: GameResponse = {
   ...base,
   plays: [
     ...base.plays.slice(0, 2),
-    { ...base.plays[1]!, id: "late-sub", period: 4, clock: 120, player: { id: "h7", name: "Sky Ortiz" },
-      playerOut: { id: "h1", name: "Avery Reed" }, description: "Sky Ortiz replaces Avery Reed" },
+    { id: "late-sub", kind: "substitution", team: "home", period: 4, clock: 120, points: 0, scoreAfter: { home: 2, away: 0 },
+      possession: null, player: { id: "h7", name: "Sky Ortiz" }, playerOut: { id: "h1", name: "Avery Reed" },
+      description: "Sky Ortiz replaces Avery Reed" },
     ...base.plays.slice(2),
   ],
 };

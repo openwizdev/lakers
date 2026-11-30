@@ -30,9 +30,9 @@ describe("stints", () => {
   it("rebuilds the lineups fixture's stints, which sum to the game's 48 minutes", () => {
     const stints = gameStints(fixtures.lineups.game, "home");
     expect(stints.reduce((total, s) => total + s.endsAt - s.startsAt, 0)).toBe(48 * 60);
-    expect(stints.map(({ possessionsFor: _f, possessionsAgainst: _a, ...rest }) => rest)).toEqual(
-      lineupStints.map(({ possessionsFor: _f, possessionsAgainst: _a, ...rest }) => rest),
-    );
+    // The contract's fixture stints, without possessions (the engine counts its own).
+    const shape = (s: LineupStint) => [s.team, s.playerIds, s.startsAt, s.endsAt, s.pointsFor, s.pointsAgainst];
+    expect(stints.map(shape)).toEqual(lineupStints.map(shape));
   });
 
   it("adds five minutes for each overtime period", () => {
