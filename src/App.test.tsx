@@ -56,8 +56,12 @@ describe("App", () => {
     expect(screen.getAllByRole("figure")).toHaveLength(3);
   });
 
-  it("registers each production route path only once", () => {
-    const paths = routes.map(({ path }) => path);
+  it("registers each screen once, at its own path with a tab label", () => {
+    const paths = routes.map((route) => route.path);
     expect(new Set(paths).size).toBe(paths.length);
+    for (const route of routes) {
+      expect(route.path.startsWith("/")).toBe(true);
+      expect(route.label.length).toBeGreaterThan(0);
+    }
   });
 });
