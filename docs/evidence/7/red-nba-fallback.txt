@@ -1,0 +1,3 @@
+ FAIL  functions/_lib/sources/nbacdn.test.ts > uses the last known game identity to read a fresh NBA score when ESPN fails
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 31 passed (32)

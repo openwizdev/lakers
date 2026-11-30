@@ -117,6 +117,7 @@ longPlays.push(midThirdShot);
 const season: SeasonResponse = {
   ...freshness,
   team: home,
+  roster: [scorer, playerIn, playerOut],
   record: { wins: 8, losses: 4 },
   conference: "West",
   standings: [{ team: away, seed: 1, wins: 9, losses: 3 }, { team: home, seed: 2, wins: 8, losses: 4 }],
@@ -213,7 +214,7 @@ export const fixtures = {
     { home: [{ player: scorer, starter: true, stats: { minutes: 0, points: 0 } }], away: [] }),
   sparse: {
     ...scenario(midThird, [], null),
-    season: { ...season, record: null, conference: null, standings: [], schedule: [], trends: [] },
+    season: { ...season, roster: [], record: null, conference: null, standings: [], schedule: [], trends: [] },
     playerLog: { ...playerLog, games: [] },
     injuries: { ...freshness, reports: [] },
   },

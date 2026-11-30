@@ -44,7 +44,12 @@ export type SourceResult<Data> =
 
 export const notAvailable = { kind: "not-available" } as const;
 
-/** Adapters normalize provider data here. Failures may reject the promise. */
+/**
+ * Adapters normalize provider data here. Failures may reject the promise.
+ * Game and player IDs use ESPN's ID space, including nested IDs in results.
+ * Secondary adapters resolve provider IDs internally and return unavailable
+ * for lookups they cannot match. Unresolved optional player references are null.
+ */
 export interface Source {
   readonly name: string;
   /** The requested calendar date in YYYY-MM-DD format. */
